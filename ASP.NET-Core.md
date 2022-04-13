@@ -17,6 +17,6 @@
 ![image](https://user-images.githubusercontent.com/48065693/160478058-c6be369d-9aed-4813-8405-ef8ae8bccad7.png)
 ![image](https://user-images.githubusercontent.com/48065693/160478078-27deccfe-66ed-44e7-98c7-d9e98654a6e2.png)
 
-### Controller
+### Controllers
 
 [Created, CreatedAtAction, CreatedAtRoute Methods](https://ochzhen.com/blog/created-createdataction-createdatroute-methods-explained-aspnet-core#what-and-why)
