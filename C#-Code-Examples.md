@@ -1,0 +1,493 @@
+# CODE EXAMPLES
+
+## **Unit Testing - NUnit**
+
+### Alternative way to provide test data that changes based on environment
+
+```C#
+using System.Collections.Generic;
+using NUnit.Framework;
+using PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Services;
+using PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Services.Entities.Patient;
+using PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Services.Entities.PatientSearch;
+
+namespace PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Tests.Integration.Endpoints
+{
+    [TestFixture]
+    [Category("ExternalServiceDepend")]
+    public class SmartSearchIntegrationTests : IntegrationTestsBase
+    {
+        private IplaceCloudService _placeCloudService;
+        private static string _basePatientId;
+        private static PatientResult _basePatientResult;
+        private Dictionary<SmartSearchQuery, string> _testQueries;
+
+        [OneTimeSetUp]
+        public void OneTimeSetup()
+        {
+            _placeCloudService = GetplaceCloudService();
+            _basePatientId = GetOrCreatePatientId(option: TestContextOption.Class);
+            _basePatientResult = _placeCloudService.GetPatient(_basePatientId);
+
+            _testQueries = new Dictionary<SmartSearchQuery, string>()
+            {
+                { SmartSearchQuery.ChartNumber, _basePatientResult.Patient.Id },
+                { SmartSearchQuery.LastName, _basePatientResult.Patient.LastName },
+                { SmartSearchQuery.LastNameFirstName, _basePatientResult.Patient.LastName + "," + _basePatientResult.Patient.FirstName },
+                { SmartSearchQuery.DateOfBirth, _basePatientResult.Patient.DateOfBirth.Raw }
+            };
+        }
+
+        [TestCase(SmartSearchQuery.ChartNumber, TestName = "Search query: chart number only")]
+        [TestCase(SmartSearchQuery.LastName, TestName = "Search query: last name only")]
+        [TestCase(SmartSearchQuery.LastNameFirstName, TestName = "Search query: last name, first name")]
+        [TestCase(SmartSearchQuery.DateOfBirth, TestName = "Search query: date of birth only")]
+        public void SmartSearch_Imports_Patient(SmartSearchQuery queryKey)
+        {
+            if (!_testQueries.TryGetValue(queryKey, out var queryValue))
+            {
+                return;
+            }
+
+            SmartSearchResult smartSearchResult = _placeCloudService.SmartSearch(queryValue);
+            SmartSearchPatient smartSearchPatient = smartSearchResult?.Patients?.Find(p => p.Id == _basePatientId);
+
+            Assert.AreEqual(_basePatientResult.Patient.Id, smartSearchPatient.Id);
+            Assert.AreEqual(_basePatientResult.Patient.LastName, smartSearchPatient.LastName);
+            Assert.AreEqual(_basePatientResult.Patient.FirstName, smartSearchPatient.FirstName);
+            Assert.AreEqual(_basePatientResult.Patient.DateOfBirth.Raw, smartSearchPatient.DateOfBirth.Raw);
+        }
+    }
+
+    public enum SmartSearchQuery
+    {
+        ChartNumber,
+        LastName,
+        LastNameFirstName,
+        DateOfBirth
+    }
+
+}
+
+```
+
+## **Serialize and Deserialize**
+
+### TestDataManager to dynamically deal with json test data
+
+```csharp
+    internal class TestDataManager
+    {
+        public IList<string> ApprovedSiteServiceKeys => _approvedSiteServiceKeys;
+
+        private Dictionary<string, dynamic> _testData;
+
+        private Dictionary<string, dynamic> _sharedTestData;
+
+        private Dictionary<string, dynamic> _globalTestData;
+
+        private List<string> _approvedSiteServiceKeys;
+
+        private const string TestEnvironmentParam = "TestEnvironment";
+
+        private readonly string _testEnvironment = TestContext.Parameters.Get(TestEnvironmentParam,
+            ConfigurationManager.AppSettings["DefaultTestEnvironment"]);
+
+        private readonly string _testDataPath = ConfigurationManager.AppSettings["IntegrationTestDataPath"];
+
+        private readonly string _solutionTestDataPath = ConfigurationManager.AppSettings["SolutionIntegrationTestDataPath"];
+
+        private string TestDataDirectory =>
+            Path.Combine(TestContext.CurrentContext.TestDirectory, _testDataPath);
+
+        private string EnvironmentDirectory =>
+            Path.Combine(TestContext.CurrentContext.TestDirectory, _testDataPath, _testEnvironment);
+
+        private string SolutionEnvironmentDirectory =>
+            Path.Combine(TestContext.CurrentContext.TestDirectory, _solutionTestDataPath, _testEnvironment);
+
+        private string SharedEnvironmentDirectory =>
+            Path.Combine(TestContext.CurrentContext.TestDirectory, _testDataPath, "Shared");
+
+        private string SolutionSharedEnvironmentDirectory =>
+            Path.Combine(TestContext.CurrentContext.TestDirectory, _solutionTestDataPath, "Shared");
+
+        private readonly NewtonsoftSerializer _serializer = new NewtonsoftSerializer();
+
+        public TestDataManager()
+        {
+            LoadTestData();
+        }
+
+        public T GetTestData<T>(string key, IDictionary<string, string> macros = null)
+        {
+            if (key == null)
+            {
+                throw new ArgumentNullException(nameof(key));
+            }
+
+            var settings = new JsonSerializerSettings { DateParseHandling = DateParseHandling.None };
+
+            string testCaseName = TestContext.CurrentContext.Test.MethodName;
+
+            try
+            {
+                // Check Environment/TestClassName.json
+                if (_testData != null && !string.IsNullOrWhiteSpace(testCaseName) && _testData.ContainsKey(testCaseName))
+                {
+                    string testCaseText = ReplaceMacros(_testData?[testCaseName].ToString(), macros);
+
+                    dynamic testCaseData = JsonConvert.DeserializeObject<Dictionary<string, dynamic>>(testCaseText, settings);
+
+                    return JsonConvert.DeserializeObject<T>(testCaseData[key].ToString(), settings);
+                }
+            }
+            catch (KeyNotFoundException)
+            {
+                Console.WriteLine($"Key: {key} not found in test specific data. Checking environment globals...");
+            }
+
+            // Check Environment/Globals.json
+            if (_globalTestData != null && _globalTestData.ContainsKey(key))
+            {
+                string testDataText = ReplaceMacros(_globalTestData[key].ToString(), macros);
+                return JsonConvert.DeserializeObject<T>(testDataText, settings);
+            }
+
+            if (string.IsNullOrWhiteSpace(testCaseName))
+            {
+                throw new InvalidOperationException("Test case cannot be null or empty.");
+            }
+
+            // Check Shared/TestClassName.json
+            if (_sharedTestData != null && _sharedTestData.ContainsKey(testCaseName))
+            {
+                string testCaseText = ReplaceMacros(_sharedTestData?[testCaseName].ToString(), macros);
+
+                dynamic testCaseData = JsonConvert.DeserializeObject<Dictionary<string, dynamic>>(testCaseText, settings);
+
+                return JsonConvert.DeserializeObject<T>(testCaseData[key].ToString(), settings);
+            }
+
+            throw new InvalidOperationException("Test data was not found");
+        }
+
+        public void ValidateResponse<T>(Func<T> requestFunc, string testDataKey, IDictionary<string, string> macros = null,
+            Action<string, string> validation = null)
+        {
+            T response = requestFunc();
+            string responseText = ToJson(response);
+
+            T expectedResponse = GetTestData<T>(testDataKey, macros);
+            string expectedResponseText = ToJson(expectedResponse);
+
+            if (validation is null)
+            {
+                Assert.AreEqual(expectedResponseText, responseText);
+                return;
+            }
+
+            validation(expectedResponseText, responseText);
+        }
+
+        public string ToJson<T>(T data)
+        {
+            return _serializer.SerializeObject(data);
+        }
+
+        #region Developer use only
+
+        public void UpdateResponse<T>(Func<T> requestFunc, string testDataKey)
+        {
+            T response = requestFunc();
+            string responseText = ToJson(response);
+
+            UpdateTestData(testDataKey, responseText);
+        }
+
+        public void AddResponse<T>(Func<T> requestFunc, string testDataKey, TestDataType type)
+        {
+            T response = requestFunc();
+            string responseText = ToJson(response);
+
+            AddTestData(testDataKey, responseText, type);
+        }
+
+        public void AddTestData(string key, string value, TestDataType type)
+        {
+            if (key == null)
+            {
+                throw new ArgumentNullException(nameof(key));
+            }
+
+            string testCaseName = TestContext.CurrentContext.Test.MethodName;
+            if (string.IsNullOrWhiteSpace(testCaseName))
+            {
+                throw new InvalidOperationException("Test case cannot be null or empty.");
+            }
+
+            var settings = new JsonSerializerSettings { DateParseHandling = DateParseHandling.None };
+
+            switch (type)
+            {
+                case TestDataType.TestSpecific:
+                    // Check Environment/TestClassName.json
+                    if (_testData != null)
+                    {
+                        if (!_testData.ContainsKey(testCaseName))
+                        {
+                            _testData.Add(testCaseName, string.Empty);
+                        }
+
+                        string testCaseText = _testData?[testCaseName].ToString();
+
+                        Dictionary<string, dynamic> testCaseData =
+                            JsonConvert.DeserializeObject<Dictionary<string, dynamic>>(testCaseText, settings)
+                            ?? new Dictionary<string, dynamic>();
+
+                        testCaseData.Add(key, JsonConvert.DeserializeObject<dynamic>(value));
+
+                        // Save to file
+                        _testData[testCaseName] = testCaseData;
+
+                        string testDataText = ToJson(_testData);
+
+                        string filePath = Path.Combine(SolutionEnvironmentDirectory, GetClassName() + ".json");
+
+                        File.WriteAllText(filePath, testDataText);
+                    }
+                    break;
+                case TestDataType.EnvGlobals:
+                    // Check Environment/Globals.json
+                    if (_globalTestData != null)
+                    {
+                        // Save to file
+                        _globalTestData.Add(key, JsonConvert.DeserializeObject<dynamic>(value));
+
+                        string globalTestDataText = ToJson(_globalTestData);
+
+                        string filePath = Path.Combine(SolutionEnvironmentDirectory, "Globals.json");
+
+                        File.WriteAllText(filePath, globalTestDataText);
+                    }
+                    break;
+                case TestDataType.Shared:
+                    // Check Shared/TestClassName.json
+                    if (_sharedTestData != null)
+                    {
+                        if (!_sharedTestData.ContainsKey(testCaseName))
+                        {
+                            _sharedTestData.Add(testCaseName, string.Empty);
+                        }
+
+                        string testCaseText = _sharedTestData?[testCaseName].ToString();
+
+                        Dictionary<string, dynamic> testCaseData = JsonConvert.DeserializeObject<Dictionary<string, dynamic>>(testCaseText, settings)
+                                                                   ?? new Dictionary<string, dynamic>();
+
+                        testCaseData.Add(key, JsonConvert.DeserializeObject<dynamic>(value));
+
+                        // Save to file
+                        _sharedTestData[testCaseName] = testCaseData;
+
+                        string sharedTestDataText = ToJson(_sharedTestData);
+
+                        string filePath = Path.Combine(SolutionSharedEnvironmentDirectory, GetClassName() + ".json");
+
+                        File.WriteAllText(filePath, sharedTestDataText);
+                    }
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(type), type, null);
+            }
+        }
+
+        #endregion
+
+        private void LoadTestData()
+        {
+            var settings = new JsonSerializerSettings { DateParseHandling = DateParseHandling.None };
+
+            string filePath = Path.Combine(EnvironmentDirectory, GetClassName() + ".json");
+
+            if (File.Exists(filePath))
+            {
+                string testDataText = File.ReadAllText(filePath);
+                _testData = JsonConvert.DeserializeObject<Dictionary<string, dynamic>>(testDataText, settings);
+            }
+
+            filePath = Path.Combine(EnvironmentDirectory, "Globals.json");
+            if (File.Exists(filePath))
+            {
+                string globalTestDataText = File.ReadAllText(filePath);
+                _globalTestData = JsonConvert.DeserializeObject<Dictionary<string, dynamic>>(globalTestDataText, settings);
+
+            }
+
+            filePath = Path.Combine(SharedEnvironmentDirectory, GetClassName() + ".json");
+            if (File.Exists(filePath))
+            {
+                string sharedTestDataText = File.ReadAllText(filePath);
+                _sharedTestData = JsonConvert.DeserializeObject<Dictionary<string, dynamic>>(sharedTestDataText, settings);
+            }
+
+            filePath = Path.Combine(TestDataDirectory, "ApprovedSiteServiceKeys.json");
+            if (!File.Exists(filePath))
+            {
+                throw new InvalidOperationException($"Did not find required file '{filePath}'");
+            }
+            else
+            {
+                string approvedSiteSvcKeysText = File.ReadAllText(filePath);
+                _approvedSiteServiceKeys = JsonConvert.DeserializeObject<List<string>>(approvedSiteSvcKeysText, settings);
+            }
+        }
+
+        private void UpdateTestData(string key, string value)
+        {
+            if (key == null)
+            {
+                throw new ArgumentNullException(nameof(key));
+            }
+
+            var settings = new JsonSerializerSettings { DateParseHandling = DateParseHandling.None };
+
+            string testCaseName = TestContext.CurrentContext.Test.MethodName;
+            if (string.IsNullOrWhiteSpace(testCaseName))
+            {
+                throw new InvalidOperationException("Test case cannot be null or empty.");
+            }
+
+            // Check Environment/TestClassName.json
+            if (_testData != null && _testData.ContainsKey(testCaseName))
+            {
+                string testCaseText = _testData?[testCaseName].ToString();
+
+                Dictionary<string, dynamic> testCaseData = JsonConvert.DeserializeObject<Dictionary<string, dynamic>>(testCaseText, settings)
+                                                           ?? new Dictionary<string, dynamic>();
+
+                if (testCaseData.ContainsKey(key))
+                {
+                    testCaseData[key] = JsonConvert.DeserializeObject<dynamic>(value);
+                }
+                else
+                {
+                    throw new InvalidOperationException($"Key: {key} was not found in test case: {testCaseName}");
+                }
+
+                // Save to file
+                _testData[testCaseName] = testCaseData;
+
+                string testDataText = ToJson(_testData);
+
+                string filePath = Path.Combine(SolutionEnvironmentDirectory, GetClassName() + ".json");
+
+                File.WriteAllText(filePath, testDataText);
+                return;
+            }
+
+            // Check Environment/Globals.json
+            if (_globalTestData != null && _globalTestData.ContainsKey(key))
+            {
+                // Save to file
+                _globalTestData[key] = JsonConvert.DeserializeObject<dynamic>(value);
+
+                string globalTestDataText = ToJson(_globalTestData);
+
+                string filePath = Path.Combine(SolutionEnvironmentDirectory, "Globals.json");
+
+                File.WriteAllText(filePath, globalTestDataText);
+                return;
+            }
+
+            // Check Shared/TestClassName.json
+            if (_sharedTestData != null && _sharedTestData.ContainsKey(testCaseName))
+            {
+                string testCaseText = _sharedTestData?[testCaseName].ToString();
+
+                Dictionary<string, dynamic> testCaseData = JsonConvert.DeserializeObject<Dictionary<string, dynamic>>(testCaseText, settings)
+                                                           ?? new Dictionary<string, dynamic>();
+
+                if (testCaseData.ContainsKey(key))
+                {
+                    testCaseData[key] = JsonConvert.DeserializeObject<dynamic>(value);
+                }
+                else
+                {
+                    throw new InvalidOperationException($"Key: {key} was not found in test case: {testCaseName}");
+                }
+
+                // Save to file
+                _sharedTestData[testCaseName] = testCaseData;
+
+                string sharedTestDataText = ToJson(_sharedTestData);
+
+                string filePath = Path.Combine(SolutionSharedEnvironmentDirectory, GetClassName() + ".json");
+
+                File.WriteAllText(filePath, sharedTestDataText);
+                return;
+            }
+
+            throw new InvalidOperationException("Test data file or key was not found.");
+        }
+
+        private static string ReplaceMacros(string text, IDictionary<string, string> macros)
+        {
+            if (macros is null || text is null)
+            {
+                return text;
+            }
+
+            return macros.Aggregate(text, (current, macro) => current.Replace('<' + macro.Key + '>', macro.Value));
+        }
+
+        private static string GetClassName()
+        {
+            string className = TestContext.CurrentContext.Test.ClassName;
+            if (string.IsNullOrEmpty(className))
+            {
+                throw new InvalidOperationException(nameof(className) + " cannot be null or empty.");
+            }
+
+            return className.Split('.').Last();
+        }
+    }
+
+    public enum TestDataType
+    {
+        TestSpecific,
+        EnvGlobals,
+        Shared
+    }
+```
+
+## **File I/O**
+
+### **Get File Path**
+
+- Ensure that the file is copied to output directory (VS studio file properties) first
+
+```C#
+namespace ConsoleApp
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            var appPath = AppDomain.CurrentDomain.BaseDirectory;
+            var path = Path.Combine(
+                appPath,
+                @"Testfiles\TextFile1.txt");
+
+            if (File.Exists(path))
+            {
+                Console.WriteLine("Exists");
+            }
+            else
+            {
+                Console.WriteLine("Does not exist");
+            }
+        }
+    }
+}
+```
