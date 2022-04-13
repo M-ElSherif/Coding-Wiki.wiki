@@ -1,1 +1,1 @@
-Welcome to the Coding-Wiki wiki!
+Personal engineering notes, examples and everything else.
