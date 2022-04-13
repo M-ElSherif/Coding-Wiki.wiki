@@ -1,6 +1,8 @@
-# Asynchronous Programming
+# Advanced C#
 
-## References
+## Asynchronous Programming
+
+### References
 
 [Async programming overview](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/async/)
 
@@ -120,6 +122,22 @@ namespace AsyncBreakfast
     }
 }
 ```
+
+### Anonymous Types
+- An anonymous type is a simple class created by the compiler on the fly to store a set
+of values
+
+```C#
+var dude = new { Name = "Bob", Age = 23 };
+```
+
+-  A method cannot (usefully) return an anonymously typed object, because it is illegal
+to write a method whose return type is var. Insted use `object` or `dynamic`
+
+```C#
+dynamic Foo() => new { Name = "Bob", Age = 30 };
+```
+
 
 ---
 
@@ -1508,9 +1526,6 @@ Example
 ```C#
 Predicate<int> dividesByThree = (i) => i % 3 == 0;
 ```
-
-# Lambda Methods and Anonymous Methods & Types 
-...
 
 ....
 
