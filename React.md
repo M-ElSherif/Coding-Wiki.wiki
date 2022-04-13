@@ -1,7 +1,3 @@
-# React
-
-# IMPORTANT READING
-
 ## CheatSheet
 
 [https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/hooks](https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started/hooks)
