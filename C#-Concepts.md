@@ -1508,6 +1508,9 @@ Example
 Predicate<int> dividesByThree = (i) => i % 3 == 0;
 ```
 
+## Lambda Methods and Anonymous Methods & Types 
+...
+
 ....
 
 # TO BE CONTINUED
