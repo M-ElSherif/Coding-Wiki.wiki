@@ -777,7 +777,7 @@ Interface methods exposed
 
 ---
 
-# Create and Implement Class Heirachy
+# Create and Implement Class Hierarchy
 
 ## Designing Software Components and Interface
 
