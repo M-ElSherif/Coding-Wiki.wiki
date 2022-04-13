@@ -532,6 +532,6 @@ import { HeaderWithRouter as Header } from './Header';
 
 A React context is a way to pass data through the component tree without passing it through component props. A context is created and provided at the appropriate place in the component tree for other components lower in the tree to consume:
 
-![React%20752fe/Untitled.png](React%20752fe/Untitled.png)
+https://www.notion.so/React-57e7ffc08d0b492f991c1d4b3017d8c6#752fe16e0749429686f641b7f1e6bb67
 
 The preceding diagram shows several components in a tree. A context called FormContext has been created and provided within the Form component via the Provider component within FormContext. Every component beneath FormContext.Provider in the component tree can consume FormContext via the Consumer component within FormContext. Components A, B, C, D, E, and F cannot consume FormContext because they are not beneath FormContext.Provider.
