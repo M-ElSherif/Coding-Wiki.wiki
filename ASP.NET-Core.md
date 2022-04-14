@@ -17,6 +17,148 @@
 ![image](https://user-images.githubusercontent.com/48065693/160478058-c6be369d-9aed-4813-8405-ef8ae8bccad7.png)
 ![image](https://user-images.githubusercontent.com/48065693/160478078-27deccfe-66ed-44e7-98c7-d9e98654a6e2.png)
 
-### Controllers
+## Controllers
 
 [Created, CreatedAtAction, CreatedAtRoute Methods](https://ochzhen.com/blog/created-createdataction-createdatroute-methods-explained-aspnet-core#what-and-why)
+
+## **API Versioning**
+
+- Install API Versioning package from nuget
+- Add service in `Startup.cs`
+
+```C#
+    public class Startup
+    {
+        public void ConfigureServices(IServiceCollection services)
+        {
+            ...
+            services.AddApiVersioning(opt =>
+            {
+                opt.AssumeDefaultVersionWhenUnspecified = true;
+                opt.DefaultApiVersion = new ApiVersion(1, 1);
+                opt.ReportApiVersions = true;
+                opt.ApiVersionReader = new QueryStringApiVersionReader("ver");
+            });
+
+            services.AddControllers();
+            ...
+        }
+```
+
+### Action Versioning
+
+```C#
+        [HttpGet("{moniker}")]
+        [MapToApiVersion("1.0")]
+        public async Task<ActionResult<CampModel>> GetCampAsync(string moniker)
+        {
+            try
+            {
+                var result = await _campRepository.GetCampAsync(moniker);
+
+                if (result == null)
+                {
+                    return NotFound();
+                }
+                CampModel model = _campModelMapper.MapSingle(result);
+
+                return model;
+            }
+            catch (Exception)
+            {
+                return this.StatusCode(StatusCodes.Status500InternalServerError, "Database Failure");
+            }
+        }
+```
+
+### Controller Versioning
+
+```C#
+    [ApiController]
+    [Route("api/camps")]
+    [ApiVersion("2.0")]
+    public class Camps2Controller : ControllerBase
+    {
+        ...
+    }
+```
+
+### Header Versioning
+
+```C#
+        public void ConfigureServices(IServiceCollection services)
+        {
+            ...
+
+            services.AddApiVersioning(opt =>
+            {
+                opt.AssumeDefaultVersionWhenUnspecified = true;
+                opt.DefaultApiVersion = new ApiVersion(1, 1);
+                opt.ReportApiVersions = true;
+                opt.ApiVersionReader = new HeaderApiVersionReader("X-Version");
+            });
+
+            services.AddControllers();
+            ...
+        }
+```
+
+### Multiple Versioning
+
+- Supporting both
+
+```C#
+        public void ConfigureServices(IServiceCollection services)
+        {
+            ...
+            services.AddApiVersioning(opt =>
+            {
+                opt.AssumeDefaultVersionWhenUnspecified = true;
+                opt.DefaultApiVersion = new ApiVersion(1, 1);
+                opt.ReportApiVersions = true;
+                opt.ApiVersionReader = ApiVersionReader.Combine(
+                    new HeaderApiVersionReader("X-Version"),
+                    new QueryStringApiVersionReader("ver", "version"));
+            });
+
+            services.AddControllers();
+            ...
+        }
+```
+
+### Versioning Conditions
+
+- Centralizing version information
+
+```C#
+        public void ConfigureServices(IServiceCollection services)
+        {
+            services.AddDbContext<CampContext>();
+
+            services.AddScoped<ICampRepository, CampRepository>();
+            services.AddScoped<IModelMapper<CampModel, Camp>, CampModelMapper>();
+            services.AddScoped<IModelMapper<TalkModel, Talk>, TalkModelMapper>();
+            services.AddScoped<IModelMapper<SpeakerModel, Speaker>, SpeakerModelMapper>();
+            services.AddScoped<IEntityMapper<Camp, CampModel>, CampMapper>();
+            services.AddScoped<IEntityMapper<Talk, TalkModel>, TalkMapper>();
+            services.AddScoped<IEntityMapper<Speaker, SpeakerModel>, SpeakerMapper>();
+
+            services.AddApiVersioning(opt =>
+            {
+                opt.AssumeDefaultVersionWhenUnspecified = true;
+                opt.DefaultApiVersion = new ApiVersion(1, 1);
+                opt.ReportApiVersions = true;
+
+                opt.Conventions.Controller<TalksController>()
+                    .HasApiVersions(new ApiVersion[]
+                    {
+                        new ApiVersion(1,0),
+                        new ApiVersion(1,1)
+                    })
+                    .Action(c => c.Delete(default(string), default(int)))
+                            .MapToApiVersion(1, 1);
+            });
+
+            services.AddControllers();
+        }
+```
