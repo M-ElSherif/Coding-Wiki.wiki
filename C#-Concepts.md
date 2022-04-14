@@ -124,20 +124,20 @@ namespace AsyncBreakfast
 ```
 
 ### Anonymous Types
+
 - An anonymous type is a simple class created by the compiler on the fly to store a set
-of values
+  of values
 
 ```C#
 var dude = new { Name = "Bob", Age = 23 };
 ```
 
--  A method cannot (usefully) return an anonymously typed object, because it is illegal
-to write a method whose return type is var. Insted use `object` or `dynamic`
+- A method cannot (usefully) return an anonymously typed object, because it is illegal
+  to write a method whose return type is var. Insted use `object` or `dynamic`
 
 ```C#
 dynamic Foo() => new { Name = "Bob", Age = 30 };
 ```
-
 
 ---
 
@@ -1372,6 +1372,7 @@ public interface IDisposable {
 ```
 
 # Reflection
+
 ...
 
 # Events and Callbacks
@@ -1391,7 +1392,7 @@ public interface IDisposable {
   and doesn’t accept any parameters. You can use an `Action` to create a binding point for
   subscribers
 
-## Event Subscrubers
+## Event Subscribers
 
 - Subscribers bind to a publisher by using the `+=` operator. The `+=` operator is overloaded to
   apply between a delegate and a behavior
@@ -1504,7 +1505,11 @@ Example
     }
 ```
 
-## Func delegate
+## Delegates
+
+[Delegates Overview](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/)
+
+### Func delegate
 
 - The `Func` types provide a range of delegates for methods that accept values and return
   results. There are versions of the Func type that accept up to 16 input items.
@@ -1516,7 +1521,7 @@ Example
 Func<int,int,int> add = (a, b) => a + b;
 ```
 
-## Predicate delegate
+### Predicate delegate
 
 - The `Predicate` built in delegate type lets you create code that takes a value of a particular
   type and returns true or false.
