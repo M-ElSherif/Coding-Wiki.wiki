@@ -18,6 +18,7 @@
 
 [https://create-react-app.dev/docs/getting-started/](https://create-react-app.dev/docs/getting-started/)
 
+- Use powershell, always had subpar experience with Bash / Mintty for this
 - Create within desired directory
 
 ```jsx
