@@ -18,8 +18,32 @@
 
 [https://create-react-app.dev/docs/getting-started/](https://create-react-app.dev/docs/getting-started/)
 
+- Create within desired directory
+
 ```jsx
 npx create-react-app my-app --template typescript
+```
+
+- If you wish to add TypeScript to existing React app
+```jsx
+npm install --save typescript @types/node @types/react @types/react-dom @types/jest
+```
+
+## Troubleshooting
+
+- Won't install
+
+1) Uninstall `create-react-app` globally so that it always uses the latest version
+```jsx
+npm uninstall -g create-react-app
+```
+2) If getting connection error, then set registry config as follows
+```jsx
+npm config set registry http://registry.npmjs.org/
+```
+After install revert to 
+```jsx
+npm config set registry https://registry.npmjs.org/
 ```
 
 ## eslint.json
