@@ -104,34 +104,6 @@ eslint-config-prettier disables ESLint rules that conflict with Prettier.
 Here, eslint-plugin-prettier is an ESLint rule that formats code using
 Prettier.
 
-Now, let's tell ESLint to let Prettier take care of the code formatting by
-adding the following highlighted changes to .eslintrc.json:
-
-```jsx
-
-{
-	"extends": ["react-app","prettier"],
-	"plugins": ["prettier"],
-	"rules": {
-	"prettier/prettier": "error"
-	}
-}
-```
-
-Now, let's specify the formatting rules we want in a .prettierrc file in
-the frontend folder. So, let's create this file with the following content:
-
-```jsx
-
-{
-"printWidth": 80,
-"singleQuote": true,
-"semi": true,
-"tabWidth": 2,
-"trailingComma": "all"
-}
-```
-
 ## Adding Emotion library
 
 [https://emotion.sh/docs/install](https://emotion.sh/docs/install)
