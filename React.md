@@ -32,7 +32,7 @@ npm install --save typescript @types/node @types/react @types/react-dom @types/j
 
 ## Troubleshooting
 
-- Won't install
+- Won't install react app
 
 1) Uninstall `create-react-app` globally so that it always uses the latest version
 ```jsx
