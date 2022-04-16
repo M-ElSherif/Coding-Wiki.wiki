@@ -325,6 +325,15 @@ allows us to declaratively attach events in JSX using function props,  without 
 Event listeners in JSX can be attached using a function prop that is named with on before the native JavaScript event name in camel case. So, a native click event can be attached using an onClick function prop. React will automatically remove the event listener for us before the element is destroyed.
 
 ---
+# React Redux
+(https://react-redux.js.org/introduction/why-use-react-redux)
+
+- Run the following
+
+```bash
+npm install react-redux
+npm install @types/react-redux
+```
 
 # React Router
 
