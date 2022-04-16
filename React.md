@@ -108,8 +108,11 @@ Prettier.
 
 [https://emotion.sh/docs/install](https://emotion.sh/docs/install)
 
+- Install `emotion` components
+
 ```jsx
 npm install --save @emotion/react
+npm install -save @emotion/styled
 ```
 
 Import into .tsx files
