@@ -1,3 +1,11 @@
+# Steps to fix .gitignore file not initially applied
+
+After you added the .gitignore file, run this command to clear the cache, then stage and commit again:
+
+```bash
+git rm -r . --cached
+```
+
 # Clearing Remote Repo
 
 No need to delete it.
