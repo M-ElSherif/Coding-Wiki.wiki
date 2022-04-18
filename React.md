@@ -68,7 +68,7 @@ Add .eslintrc.json to the frontend folder, install prettier extension and add th
 }
 ```
 
-## Prettier
+### *Prettier*
 
 Add .prettierrc.json to the frontend folder and add the following:
 
