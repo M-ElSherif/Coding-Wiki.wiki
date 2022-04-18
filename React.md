@@ -1,6 +1,7 @@
-## CheatSheet
+## Reading References
 
-[https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started](https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started)
+[https://javascript.plainenglish.io/curly-braces-versus-parenthesis-in-reactjs-4d3ffd33128f](Curly braces in jsx)
+[https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started](React Typescript CheatSheet)
 
 ## Class components vs. Functional components
 
