@@ -47,7 +47,9 @@ After install revert to
 npm config set registry https://registry.npmjs.org/
 ```
 
-## eslint.json
+## Formatting
+
+### *.eslint*
 
 Add .eslintrc.json to the frontend folder, install prettier extension and add the following:
 
@@ -66,7 +68,7 @@ Add .eslintrc.json to the frontend folder, install prettier extension and add th
 }
 ```
 
-## prettierrc.json
+## Prettier
 
 Add .prettierrc.json to the frontend folder and add the following:
 
@@ -81,10 +83,11 @@ Add .prettierrc.json to the frontend folder and add the following:
 }
 ```
 
-## Adding Prettier
-
 We are going to add Prettier to our project by following these steps in
 Visual Studio Code:
+
+- Install Prettier in vs code extensions
+- File -> Preferences -> Settings, under format make default formatter Prettier and set to format on save
 
 Make sure you are in the frontend directory and execute the following
 command to install Prettier:
