@@ -73,6 +73,26 @@ namespace PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Tests.Integra
 
 ## **Serialize and Deserialize**
 
+### JSON to CSV
+```csharp
+    public static string JsonToCsv(string jsonContent, string delimiter)
+    {
+        var expandos = JsonConvert.DeserializeObject<ExpandoObject[]>(jsonContent);
+
+        using (var writer = new StringWriter())
+        {
+            using (var csv = new CsvWriter(writer))
+            {
+                csv.Configuration.Delimiter = delimiter;
+
+                csv.WriteRecords(expandos as IEnumerable<dynamic>);
+            }
+
+            return writer.ToString();
+        }
+    }
+```
+
 ### TestDataManager to dynamically deal with json test data
 
 ```csharp
