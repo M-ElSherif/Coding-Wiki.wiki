@@ -1,6 +1,6 @@
 # Advanced C#
 
-## Asynchronous Programming
+## Parallel & Asynchronous Programming
 
 ### Reading References
 
@@ -8,12 +8,15 @@
 
 [Task-based asynchronous pattern (TAP)](https://docs.microsoft.com/en-us/dotnet/standard/asynchronous-programming-patterns/task-based-asynchronous-pattern-tap)
 
+[Task based async programming and the Task Parallel Library](https://docs.microsoft.com/en-us/dotnet/standard/parallel-programming/task-based-asynchronous-programming)
+
 ### Async Programming vs Parallel Programming
 - An asynchronous operation occurs in parallel, the difference is that in an async operation, you subscribe to when the operation completes.
 
 ### Getting Result - Async Operation
 - Calling `Task.Result` or `Task.Wait` is not the wrong approach in an async operation - this will block the thread until result is available, potentially causing a deadlock
 - Instead, we use `await` keyword, which will pause execution of the method until a result is available, without blocking the calling thread.
+- The `await` keyword introduces a continuation allowing you to resume the original thread that called the asynchrounous operation
 
 ```C#
 Task<string> asynchronousOperation = GetStringAsync();
@@ -24,6 +27,7 @@ string result = await asynchronousOperation;
 **Example**
 ```C#
 public async Task < ActionResult > Index() {
+
   using(var client = new HttpClient()) {
     var responseTask = client.GetAsync($"{API_URL}/MSFT");
 
