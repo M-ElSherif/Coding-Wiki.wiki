@@ -22,6 +22,7 @@ https://github.com/M-ElSherif/CoreCodeCamp
 ## Controllers
 
 [Created, CreatedAtAction, CreatedAtRoute Methods](https://ochzhen.com/blog/created-createdataction-createdatroute-methods-explained-aspnet-core#what-and-why)
+- `Created`, `CreatedAtAction`, `CreatedAtRoute` and their overloads are methods of `ControllerBase` class, they provide convenient ways to return 201 Created response from Web API that signifies a successful request completion. Response includes a Location header with an URI that can be used to retrieve newly created resource.
 
 ## **API Versioning**
 
