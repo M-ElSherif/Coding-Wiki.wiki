@@ -6,7 +6,9 @@
 
 https://github.com/M-ElSherif/CoreCodeCamp
 
-- Postman API requests [requests](https://www.getpostman.com/collections/6a9fe481ce6bdddfdd51)
+- Postman API requests 
+ - [static json requests](https://www.getpostman.com/collections/6a9fe481ce6bdddfdd51)
+ - [Postman collection](https://go.postman.co/workspace/My-Workspace~b39b3456-7f92-456e-8b3f-b0b247d5a76a/collection/16265186-e15404c8-08bc-476c-a149-482bfe5a7671?action=share&creator=16265186)
 
 ## HTTP
 
