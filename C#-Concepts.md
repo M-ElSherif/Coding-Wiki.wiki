@@ -41,9 +41,35 @@ public async Task < ActionResult > Index() {
 }
 ```
 ### Continuations
--The `await` keyword introduces a continuation allowing you to resume the original thread that called the asynchrounous operation
+-The `await` keyword introduces a continuation allowing you to resume the original thread that called the asynchronous operation
+- Code before and after the `await` keyword is executed on the calling thread
 
+### Creating Asynchronous Methods
+- `Task` represents an async operation without a return value
+  - Methods marked with `async Task` will have a `Task` returned without explicitly returning anything
+- `Task<T>` represents an async operation with a return value
 
+```C#
+private async void Search_Click(object sender, RoutedEventArgs e) {
+  BeforeLoadingStockData();
+
+  var getStocksTask = GetStocksAsync();
+
+  await getStocksTask;
+
+  AfterLoadingStockData();
+}
+
+private async Task GetStocksAsync() {
+  try {
+    var store = new DataStore();
+    var responseTask = store.GetStockPrices(StockIdentifier.Text);
+    Stocks.ItemsSource = await responseTask;
+  } catch (Exception ex) {
+    Notes.Text = ex.Message;
+  }
+}
+```
 ___
 ### Anonymous Types
 
