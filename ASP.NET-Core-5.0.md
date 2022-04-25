@@ -6,6 +6,8 @@
 
 https://github.com/M-ElSherif/CoreCodeCamp
 
+- Postman API requests [requests](https://www.getpostman.com/collections/6a9fe481ce6bdddfdd51)
+
 ## HTTP
 
 [HTTP Overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview)
