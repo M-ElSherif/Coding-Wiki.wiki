@@ -542,8 +542,7 @@ class PrePaidInvoice: Invoice {
   etc) has a matching C# type called its interface type to which it is converted when boxing is performed. Example, the interface type
   for int is int32.
 
-```
-namespace LISTING_2_21_Boxing_and_unboxing {
+```C#
   class Program {
     static void Main(string[] args) {
       // the value 99 is boxed into an object
@@ -554,7 +553,6 @@ namespace LISTING_2_21_Boxing_and_unboxing {
       Console.ReadKey();
     }
   }
-}
 ```
 
 ## Covert Types with System.Convert
