@@ -44,7 +44,7 @@ public async Task < ActionResult > Index() {
 -The `await` keyword introduces a continuation allowing you to resume the original thread that called the asynchrounous operation
 
 
-
+___
 ### Anonymous Types
 
 - An anonymous type is a simple class created by the compiler on the fly to store a set
