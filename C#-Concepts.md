@@ -8,6 +8,9 @@
 
 [Task-based asynchronous pattern (TAP)](https://docs.microsoft.com/en-us/dotnet/standard/asynchronous-programming-patterns/task-based-asynchronous-pattern-tap)
 
+### Async Programming vs Parallel Programming
+- An asynchronous operation occurs in parallel, the difference is that in an async operation, you subscribe to when the operation completes.
+
 **Example**
 
 ```C#
