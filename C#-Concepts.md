@@ -16,7 +16,6 @@
 ### Getting Result - Async Operation
 - Calling `Task.Result` or `Task.Wait` is not the wrong approach in an async operation - this will block the thread until result is available, potentially causing a deadlock
 - Instead, we use `await` keyword, which will pause execution of the method until a result is available, without blocking the calling thread.
-- The `await` keyword introduces a continuation allowing you to resume the original thread that called the asynchrounous operation
 
 ```C#
 Task<string> asynchronousOperation = GetStringAsync();
@@ -41,7 +40,8 @@ public async Task < ActionResult > Index() {
   }
 }
 ```
-
+### Continuations
+-The `await` keyword introduces a continuation allowing you to resume the original thread that called the asynchrounous operation
 
 
 
