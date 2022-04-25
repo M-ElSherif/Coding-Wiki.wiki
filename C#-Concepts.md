@@ -23,21 +23,21 @@ string result = await asynchronousOperation;
 
 **Example**
 ```C#
-        public async Task<ActionResult> Index()
-        {
-            using (var client = new HttpClient())
-            {
-                var responseTask = client.GetAsync($"{API_URL}/MSFT");
+public async Task<ActionResult> Index()
+{
+	using (var client = new HttpClient())
+	{
+		var responseTask = client.GetAsync($"{API_URL}/MSFT");
 
-                var response = await responseTask;
+		var response = await responseTask;
 
-                var content = await response.Content.ReadAsStringAsync();
+		var content = await response.Content.ReadAsStringAsync();
 
-                var data = JsonConvert.DeserializeObject<IEnumerable<StockPrice>>(content);
-                
-                return View(data);
-            }
-        }
+		var data = JsonConvert.DeserializeObject<IEnumerable<StockPrice>>(content);
+		
+		return View(data);
+	}
+}
 ```
 
 
