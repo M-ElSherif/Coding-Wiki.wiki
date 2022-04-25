@@ -11,6 +11,9 @@
 ### Async Programming vs Parallel Programming
 - An asynchronous operation occurs in parallel, the difference is that in an async operation, you subscribe to when the operation completes.
 
+### Getting Result - Async Operation
+- Calling `Task.Result` or `Task.Wait` is not the right approach in an async operation - this will block the thread until result is available, potentially causing a deadlock
+
 **Example**
 
 ```C#
