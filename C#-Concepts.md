@@ -41,13 +41,16 @@ public async Task < ActionResult > Index() {
 }
 ```
 ### Continuations
--The `await` keyword introduces a continuation allowing you to resume the original thread that called the asynchronous operation
+- The `await` keyword introduces a continuation allowing you to resume the original thread that called the asynchronous operation
+  - It gives you a potential result
+  - It validates the success of the operation by rethrowing `Task` exception -- unless method is `async void`, where exceptions can't be caught since these kinds of methods can't be awaited
 - Code before and after the `await` keyword is executed on the calling thread
 
 ### Creating Asynchronous Methods
 - `Task` represents an async operation without a return value
   - Methods marked with `async Task` will have a `Task` returned without explicitly returning anything
 - `Task<T>` represents an async operation with a return value
+- `Task` returned from async method is a reference to the operation, its result or potential errors
 
 ```C#
 private async void Search_Click(object sender, RoutedEventArgs e) {
@@ -70,6 +73,10 @@ private async Task GetStocksAsync() {
   }
 }
 ```
+
+### Handling Exceptions Asynchronously
+- The `await` keyword will re-throw exceptions that occur inside the `Task`
+- Rethrowing the exceptions sets the `Task` representing the method to faulted with an exception
 ___
 ### Anonymous Types
 
