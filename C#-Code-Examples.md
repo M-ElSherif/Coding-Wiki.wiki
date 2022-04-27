@@ -4,7 +4,7 @@
 
 ### Alternative way to provide test data that changes based on environment
 
-- Ideally use [TestCaseSource](https://docs.nunit.org/articles/nunit/writing-tests/attributes/testcasesource.html) to write unit tests, however if the test data is variant in nature (environment specific for example), below is an alternative approach
+- Ideally use \[TestCaseSource\](https://docs.nunit.org/articles/nunit/writing-tests/attributes/testcasesource.html) to write unit tests, however if the test data is variant in nature (environment specific for example), below is an alternative approach
 
 ```C#
 using System.Collections.Generic;
