@@ -74,3 +74,48 @@ Example:
 ```powershell
 .\iccontrol.ps1 'stop' 'test' 'ic' 'iclog'
 ```
+
+# Performing Web API calls / requests
+
+- [Invoke-WebRequest or Invoke-RestMethod](https://www.truesec.com/hub/blog/invoke-webrequest-or-invoke-restmethod)
+- Can use `Invoke-RestMethod` or `Invoke-WebRequest`
+- `Invoke-RestMethod` is perfect for quick APIs that have no special response information such as Headers or Status Codes, whereas `Invoke-WebRequest` gives you full access to the Response object and all the details it provides.
+
+- Regarding json body content, it can be provided as a string, or defined as a data structure then converted to json 
+- Using data-structure to json approach was not reliable, so string approach used instead
+
+```powershell
+Write-Host "Detecting Bridge version change..."
+
+$url = "https://services.lkcloud.com/LKBridge/GetBridgeInfo"
+$siteServiceKey = "2f639c32-f2aa-44d0-a93e-8571c8e70880"
+$subscriberKey = "337de041-8df8-43ab-ba96-b6484391eb22"
+
+$headers = New-Object "System.Collections.Generic.Dictionary[[String],[String]]"
+$headers.Add("Content-Type", "application/json")
+
+$body = "{
+`"Authentication`": {
+`"SiteServiceKey`": `"$($siteServiceKey)`",
+`"SubscriberKey`": `"$($subscriberKey)`"
+}
+}"
+
+<# Alternative approach
+$body = @{Authentication = 
+    @{
+        SiteServiceKey = $($siteServiceKey)
+        SubscriberKey = $($subscriberKey)
+     }
+}
+
+$bodyJSON = $body | ConvertTo-Json
+#>
+
+$response = Invoke-WebRequest -Headers $headers -ContentType "application/json" -Method 'POST' -Uri $url -Body $body
+
+$responseConverted = ConvertFrom-Json $response
+
+Write-Host "Bridge version detected: "$responseConverted.moduleVersion
+Write-Host "Deployment date: "$responseConverted.deploymentDate
+```
