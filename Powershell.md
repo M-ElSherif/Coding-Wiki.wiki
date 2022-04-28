@@ -80,7 +80,6 @@ Example:
 - [Invoke-WebRequest or Invoke-RestMethod](https://www.truesec.com/hub/blog/invoke-webrequest-or-invoke-restmethod)
 - Can use `Invoke-RestMethod` or `Invoke-WebRequest`
 - `Invoke-RestMethod` is perfect for quick APIs that have no special response information such as Headers or Status Codes, whereas `Invoke-WebRequest` gives you full access to the Response object and all the details it provides.
-
 - Regarding json body content, it can be provided as a string, or defined as a data structure then converted to json 
 - Using data-structure to json approach was not reliable, so string approach used instead
 
