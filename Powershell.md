@@ -1,6 +1,6 @@
 # CheatSheet
 
-[PSPunctuationWallChart_1_0_4.pdf](https://github.com/M-ElSherif/Coding-Wiki/files/8584836/PSPunctuationWallChart_1_0_4.pdf)
+[PS Punctuation Chart](https://github.com/M-ElSherif/Coding-Wiki/files/8584836/PSPunctuationWallChart_1_0_4.pdf)
 
 # Help
 
