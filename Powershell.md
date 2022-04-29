@@ -97,14 +97,15 @@ $subscriberKey = "337de041-8df8-43ab-ba96-b6484391eb22"
 $headers = New-Object "System.Collections.Generic.Dictionary[[String],[String]]"
 $headers.Add("Content-Type", "application/json")
 
+<# Alternative approach
 $body = "{
 `"Authentication`": {
 `"SiteServiceKey`": `"$($siteServiceKey)`",
 `"SubscriberKey`": `"$($subscriberKey)`"
 }
 }"
+#>
 
-<# Alternative approach
 $body = @{Authentication = 
     @{
         SiteServiceKey = $($siteServiceKey)
@@ -113,9 +114,8 @@ $body = @{Authentication =
 }
 
 $bodyJSON = $body | ConvertTo-Json
-#>
 
-$response = Invoke-WebRequest -Headers $headers -ContentType "application/json" -Method 'POST' -Uri $url -Body $body
+$response = Invoke-WebRequest -Headers $headers -Method 'POST' -Uri $url -Body $bodyJSON
 
 $responseConverted = ConvertFrom-Json $response
 
