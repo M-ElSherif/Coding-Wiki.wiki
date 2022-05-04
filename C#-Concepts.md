@@ -97,11 +97,16 @@ private async Task GetStocksAsync() {
   - Alert you if there was an exception
 
 ```C#
-# Queue anonymous method on the thread pool for execution
+// Queue anonymous method on the thread pool for execution
 Task.Run(() => { /* operation */})
 
-# Queue this method on the thread pool for execution
+// Queue this method on the thread pool for execution
 Task.Run(SomeMethod);
+
+// Returns an object
+Task < T > task = Task.Run < T > (() => {});
+
+Task task = Task.Run(() => {});
 ```
 
 ___
