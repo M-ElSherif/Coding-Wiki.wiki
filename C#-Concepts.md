@@ -8,11 +8,9 @@
 ### Callbacks
 [Using Callbacks with Moq](http://www.blackwasp.co.uk/MoqCallbacks.aspx)
 
-# Advanced C#
+# Parallel & Asynchronous Programming
 
-## Parallel & Asynchronous Programming
-
-### Reading References
+## Reading References
 
 [Async programming overview](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/async/)
 
@@ -20,10 +18,10 @@
 
 [Task based async programming and the Task Parallel Library](https://docs.microsoft.com/en-us/dotnet/standard/parallel-programming/task-based-asynchronous-programming)
 
-### Async Programming vs Parallel Programming
+## Async Programming vs Parallel Programming
 - An asynchronous operation occurs in parallel, the difference is that in an async operation, you subscribe to when the operation completes.
 
-### Getting Result - Async Operation
+## Getting Result - Async Operation
 - Calling `Task.Result` or `Task.Wait` is not the wrong approach in an async operation - this will block the thread until result is available, potentially causing a deadlock
 - Instead, we use `await` keyword, which will pause execution of the method until a result is available, without blocking the calling thread.
 
