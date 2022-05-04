@@ -87,6 +87,17 @@ private async Task GetStocksAsync() {
 ### Handling Exceptions Asynchronously
 - The `await` keyword will re-throw exceptions that occur inside the `Task`
 - Rethrowing the exceptions sets the `Task` representing the method to faulted with an exception
+
+### **Task Parallel Library**
+
+### Task
+- Represents a single asynchronous operation
+- Can do the following:
+  - Execute work on a different thread
+  - Get the result from the async operation
+  - Subscribe to when the operation is done by introducing a continuation
+  - Alert you if there was an execption
+
 ___
 ### Anonymous Types
 
@@ -103,6 +114,8 @@ var dude = new { Name = "Bob", Age = 23 };
 ```C#
 dynamic Foo() => new { Name = "Bob", Age = 30 };
 ```
+
+
 
 ---
 
