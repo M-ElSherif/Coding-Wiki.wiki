@@ -21,7 +21,7 @@
 ## Async Programming vs Parallel Programming
 - An asynchronous operation occurs in parallel, the difference is that in an async operation, you subscribe to when the operation completes.
 
-## Getting Result - Async Operation
+### Getting Result - Async Operation
 - Calling `Task.Result` or `Task.Wait` is not the wrong approach in an async operation - this will block the thread until result is available, potentially causing a deadlock
 - Instead, we use `await` keyword, which will pause execution of the method until a result is available, without blocking the calling thread.
 
@@ -86,7 +86,7 @@ private async Task GetStocksAsync() {
 - The `await` keyword will re-throw exceptions that occur inside the `Task`
 - Rethrowing the exceptions sets the `Task` representing the method to faulted with an exception
 
-### **Task Parallel Library**
+## **Task Parallel Library**
 
 ### Task
 - Represents a single asynchronous operation
@@ -94,7 +94,15 @@ private async Task GetStocksAsync() {
   - Execute work on a different thread
   - Get the result from the async operation
   - Subscribe to when the operation is done by introducing a continuation
-  - Alert you if there was an execption
+  - Alert you if there was an exception
+
+```C#
+# Queue anonymous method on the thread pool for execution
+Task.Run(() => { /* operation */})
+
+# Queue this method on the thread pool for execution
+Task.Run(SomeMethod);
+```
 
 ___
 ### Anonymous Types
