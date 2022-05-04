@@ -76,6 +76,8 @@ namespace PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Tests.Integra
 ## **Serialize and Deserialize**
 
 ### JSON to CSV
+[Source](https://stackoverflow.com/a/58035299)
+
 ```csharp
     public static string JsonToCsv(string jsonContent, string delimiter)
     {
