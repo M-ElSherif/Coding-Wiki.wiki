@@ -216,6 +216,8 @@ private void Search_Click(object sender, RoutedEventArgs e)
 }
 ```
 
+### Nested Asynchronous Operations
+
 
 ___
 ### Anonymous Types
