@@ -111,6 +111,7 @@ Task task = Task.Run(() => {});
 
 ### Async Operations Using Task
 
+<a id="async1"></a>
 ```C#
 private async void Search_Click(object sender, RoutedEventArgs e)
 {
@@ -162,7 +163,7 @@ var task = Task.Run(() => {});
 var continuationTask = task.ContinueWith((theTaskThatCompleted) => {});
 ```
 
-- This is an alternative approach to subscribe to asynchronous operations
+- This is an alternative approach to [Example](#async1) to subscribe to asynchronous operations 
 - **async & await** is much more streamlined, and continuations operate on the original thread
 
 Example
