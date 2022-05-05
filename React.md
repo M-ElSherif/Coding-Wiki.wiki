@@ -2,7 +2,7 @@
 
 [Curly braces in jsx](https://javascript.plainenglish.io/curly-braces-versus-parenthesis-in-reactjs-4d3ffd33128f)
 
-[React Typescript CheatSheet](https://react-typescript-cheatsheet.netlify.app/docs/basic/getting-started)
+[React Typescript CheatSheet](https://react-typescript-cheatsheet.netlify.app/docs/basic/setup)
 
 [fetch async/await to interact with API](https://dmitripavlutin.com/javascript-fetch-async-await/)
 
