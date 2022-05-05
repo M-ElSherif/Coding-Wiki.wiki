@@ -22,7 +22,7 @@
 - An asynchronous operation occurs in parallel, the difference is that in an async operation, you subscribe to when the operation completes.
 
 ### Getting Result - Async Operation
-- Calling `Task.Result` or `Task.Wait` is not the wrong approach in an async operation - this will block the thread until result is available, potentially causing a deadlock
+- Calling `Task.Result` or `Task.Wait` is the wrong approach in an async operation - this will block the thread until result is available, potentially causing a deadlock
 - Instead, we use `await` keyword, which will pause execution of the method until a result is available, without blocking the calling thread.
 
 ```C#
@@ -48,7 +48,7 @@ public async Task < ActionResult > Index() {
   }
 }
 ```
-### Continuations
+### Continuations with Async & Await
 - The `await` keyword introduces a continuation allowing you to resume the original thread that called the asynchronous operation
   - It gives you a potential result
   - It validates the success of the operation by rethrowing `Task` exception -- unless method is `async void`, where exceptions can't be caught since these kinds of methods can't be awaited
@@ -108,6 +108,113 @@ Task < T > task = Task.Run < T > (() => {});
 
 Task task = Task.Run(() => {});
 ```
+
+### Async Operations Using Task
+
+```C#
+private async void Search_Click(object sender, RoutedEventArgs e)
+{
+
+    try
+    {
+        BeforeLoadingStockData();
+
+        await Task.Run(() =>
+        {
+            var lines = File.ReadAllLines("StockPrices_Small.csv");
+
+            var data = new List<StockPrice>();
+
+            foreach (var line in lines.Skip(1))
+            {
+                var price = StockPrice.FromCSV(line);
+
+                data.Add(price);
+            }
+
+            Dispatcher.Invoke(() =>
+            {
+                Stocks.ItemsSource = data.Where(sp => sp.Identifier == StockIdentifier.Text);
+            });
+        });
+    }
+    catch (Exception ex)
+    {
+        Notes.Text = ex.Message;
+    }
+    finally
+    {
+        AfterLoadingStockData();
+    }
+
+}
+```
+### Continuations with TPL
+
+- Continuations using `ContinueWith` do NOT execute on the original thread
+- Calling **Result** property on a task in not a problem as long as it has finished the asynchronous operation
+- A continuation returns a task that can be chained with multiple continuations once task is complete
+
+```C#
+var task = Task.Run(() => {});
+
+// Continuation which will run when "task" has finished. Does not execute on the original thread
+var continuationTask = task.ContinueWith((theTaskThatCompleted) => {});
+```
+
+- This is an alternative approach to subscribe to asynchronous operations
+- **async & await** is much more streamlined, and continuations operate on the original thread
+
+Example
+
+```C#
+private void Search_Click(object sender, RoutedEventArgs e)
+{
+
+    try
+    {
+        BeforeLoadingStockData();
+
+        var loadLinesTask = Task.Run<IEnumerable<string>>(() =>
+        {
+            var lines = File.ReadLines("StockPrices_Small.csv");
+
+            return lines;
+        });
+
+        var processStocksTask = loadLinesTask.ContinueWith((completedTask) => {
+            var lines = completedTask.Result;
+
+            var data = new List<StockPrice>();
+
+            foreach (var line in lines.Skip(1))
+            {
+                var price = StockPrice.FromCSV(line);
+
+                data.Add(price);
+            }
+        });
+
+        processStocksTask.ContinueWith(_ => {
+            Dispatcher.Invoke(() =>
+            {
+                AfterLoadingStockData();
+            });
+        });
+
+    }
+    catch (Exception ex)
+    {
+        Notes.Text = ex.Message;
+    }
+    finally
+    {
+        AfterLoadingStockData();
+    }
+
+}
+```
+
 
 ___
 ### Anonymous Types
