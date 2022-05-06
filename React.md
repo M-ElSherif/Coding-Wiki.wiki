@@ -4,7 +4,9 @@
 
 [TypeScript Cheat Sheets](https://www.typescriptlang.org/cheatsheets)
 
-[React Typescript CheatSheet](https://react-typescript-cheatsheet.netlify.app/docs/basic/setup)
+[React TypeScript Cheat Sheet](https://github.com/typescript-cheatsheets/react#reacttypescript-cheatsheets)
+
+[React TypeScript Docs](https://react-typescript-cheatsheet.netlify.app/docs/basic/setup)
 
 [fetch async/await to interact with API](https://dmitripavlutin.com/javascript-fetch-async-await/)
 
