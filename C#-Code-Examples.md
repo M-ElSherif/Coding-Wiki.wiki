@@ -78,6 +78,8 @@ namespace PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Tests.Integra
 ### JSON to CSV
 [Source](https://stackoverflow.com/a/58035299)
 
+The JSON file containing an array is dynamic and may have any number of fields
+
 ```csharp
     public static string JsonToCsv(string jsonContent, string delimiter)
     {
