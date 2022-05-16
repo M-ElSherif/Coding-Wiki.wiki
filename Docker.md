@@ -8,7 +8,7 @@ docker build -f .\DeploymentTool\Dockerfile -t deptool1 .
 ```
 ## Deploy Image into Container[
 
-[docker run image into](https://docs.docker.com/language/nodejs/run-containers/)
+[docker create container and run image](https://docs.docker.com/language/nodejs/run-containers/)
 
 ```powershell
 docker run -d -p 49152:80 deptool1
