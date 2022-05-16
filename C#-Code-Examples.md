@@ -1,8 +1,8 @@
-# CODE EXAMPLES
 
-## **Unit Testing - NUnit**
 
-### Alternative way to provide test data that changes based on environment
+# **Unit Testing - NUnit**
+
+## Alternative way to provide test data that changes based on environment
 
 - Ideally use [[TestCaseSource]](https://docs.nunit.org/articles/nunit/writing-tests/attributes/testcasesource.html) attribute to write unit tests, however if the test data is variant in nature (environment specific for example), below is an alternative approach
 
@@ -73,9 +73,9 @@ namespace PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Tests.Integra
 
 ```
 
-## **Serialize and Deserialize**
+# **Serialize and Deserialize**
 
-### JSON to CSV
+## JSON to CSV
 [Source](https://stackoverflow.com/a/58035299)
 
 The JSON file containing an array is dynamic and may have any number of fields
@@ -99,7 +99,7 @@ The JSON file containing an array is dynamic and may have any number of fields
     }
 ```
 
-### TestDataManager to dynamically deal with json test data
+## TestDataManager to dynamically deal with json test data
 
 ```csharp
     internal class TestDataManager
@@ -487,9 +487,9 @@ The JSON file containing an array is dynamic and may have any number of fields
     }
 ```
 
-## **File I/O**
+# **File I/O**
 
-### **Get File Path**
+## **Get File Path**
 
 - Ensure that the file is copied to output directory (VS studio file properties) first
 
