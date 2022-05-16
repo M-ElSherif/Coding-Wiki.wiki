@@ -1,6 +1,6 @@
 ## Build image locally
 
-(docker build command)[https://docs.docker.com/engine/reference/commandline/build/]
+[docker build command](https://docs.docker.com/engine/reference/commandline/build/)
 
 ```powershell
 
