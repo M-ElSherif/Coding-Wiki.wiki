@@ -93,8 +93,8 @@ Example:
 Write-Host "Detecting Bridge version change..."
 
 $url = "https://services.lkcloud.com/LKBridge/GetBridgeInfo"
-$siteServiceKey = "2f639c32-f2aa-44d0-a93e-8571c8e70880"
-$subscriberKey = "337de041-8df8-43ab-ba96-b6484391eb22"
+$siteServiceKey = "123abc"
+$subscriberKey = "456trf"
 
 $headers = New-Object "System.Collections.Generic.Dictionary[[String],[String]]"
 $headers.Add("Content-Type", "application/json")
