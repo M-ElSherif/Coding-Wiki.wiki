@@ -90,37 +90,62 @@ Example:
 - Using data-structure to json approach was not reliable, so string approach used instead
 
 ```powershell
-Write-Host "Detecting Bridge version change..."
-
-$url = "https://services.lkcloud.com/LKBridge/GetBridgeInfo"
-$siteServiceKey = "123abc"
-$subscriberKey = "456trf"
-
-$headers = New-Object "System.Collections.Generic.Dictionary[[String],[String]]"
-$headers.Add("Content-Type", "application/json")
-
-<# Alternative approach
-$body = "{
-`"Authentication`": {
-`"SiteServiceKey`": `"$($siteServiceKey)`",
-`"SubscriberKey`": `"$($subscriberKey)`"
+$bridgeInfoUrl = "${bamboo.bridgeInfoEndpoint}"
+$bearerToken = "${bamboo.secretBearerToken}"
+$currentVersion = ${bamboo.currentBridgeVersion}
+$prevVersion = ${bamboo.prevBridgeVersion}
+$siteServiceKey = "${bamboo.secretSiteServiceKey}"
+$subscriberKey = "${bamboo.secretSubscriberKey}"
+ 
+function Stop-Build {
+    $stopUrl = "${bamboo.base.url}/rest/api/latest/queue/${bamboo.jira.projectKey}-${bamboo.buildKey}-${bamboo.buildNumber}?stage&executeAllStages"
+    Invoke-WebRequest -Headers @{"Authorization"= "Bearer " + $bearerToken} -Method 'DELETE' -Uri $stopUrl
 }
-}"
-#>
-
-$body = @{Authentication = 
-    @{
-        SiteServiceKey = $($siteServiceKey)
-        SubscriberKey = $($subscriberKey)
-     }
+ 
+try {
+    <# GetBridgeInfo API call #>
+    Write-Host "Detecting Bridge version change..."
+    $bridgeHeaders = New-Object "System.Collections.Generic.Dictionary[[String],[String]]"
+    $bridgeHeaders.Add("Content-Type", "application/json")
+    $bridgeBody = "{
+        `"Authentication`": {
+        `"SiteServiceKey`": `"$($siteServiceKey)`",
+        `"SubscriberKey`": `"$($subscriberKey)`"
+        }
+        }"
+    $bridgeResponseJSON = Invoke-WebRequest -Method 'POST' -Uri $bridgeInfoUrl -Body $bridgeBody
+    $bridgeResponse = ConvertFrom-Json $bridgeResponseJSON
+     
+    Write-Host "Current bridge version: " ${bamboo.currentBridgeVersion}
+    Write-Host "Bridge version detected from endpoint: " $bridgeResponse.moduleVersion
+    Write-Host "Bridge version  deployment date: " $bridgeResponse.deploymentDate
 }
-
-$bodyJSON = $body | ConvertTo-Json
-
-$response = Invoke-WebRequest -Headers $headers -Method 'POST' -Uri $url -Body $bodyJSON
-
-$responseConverted = ConvertFrom-Json $response
-
-Write-Host "Bridge version detected: "$responseConverted.moduleVersion
-Write-Host "Deployment date: "$responseConverted.deploymentDate
+catch {
+    Write-Host "Unable to retrieve Bridge info: $($PSItem.ToString())"
+    Write-Host "Stopping build..."
+    Stop-Build
+}
+ 
+<# If a new version is NOT detected, end build execution. Else proceed and update bridge version variable #>
+if ([int]$bridgeResponse.moduleVersion -eq  ${bamboo.currentBridgeVersion}) {
+    Write-Host "No new bridge version detected -- stopping build..."
+    Stop-Build
+}
+else {
+    try {
+        Write-Host "New version detected. Updating bridge version and running automation tests..."
+        $prevBridgeVersion = $currentVersion
+        $currentBridgeVersion = $bridgeResponse.moduleVersion
+        $pathPrev = 'bambooVariables.prevBridgeVersion'
+        $pathCurrent = 'bambooVariables.currentBridgeVersion'
+        $Utf8NoBomEncoding = New-Object System.Text.UTF8Encoding($False)
+        [System.IO.File]::WriteAllLines($pathCurrent, $currentBridgeVersion, $Utf8NoBomEncoding)
+        [System.IO.File]::WriteAllLines($pathPrev, $prevBridgeVersion, $Utf8NoBomEncoding)
+    }
+    catch [System.IO.IOException] {
+        Write-Host "Error encountered while attempting to update the bridge version plan variables: $($PSItem.ToString())"
+        Write-Host "Stopping build..."
+        Stop-Build
+    }
+}
 ```
