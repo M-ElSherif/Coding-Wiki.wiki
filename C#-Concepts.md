@@ -396,6 +396,9 @@ namespace LISTING_2_6_Using_generic_types
 
 ## Generic Constraints
 
+https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/new-constraint
+https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/where-generic-type-constraint
+
 - Referring to [Example](#2-6), `MyStack` can hold any type of data.
 - If you want to restrict it to only
   store reference types you can add a constraint on the possible types that T can represent
