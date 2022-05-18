@@ -1645,7 +1645,19 @@ Predicate<int> dividesByThree = (i) => i % 3 == 0;
 
 ## Language Reference
 
+### Type-testing operators and cast expression (C# reference)
+
 ### when (C# reference)
+
+[Type-testing operators and cast expression](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/type-testing-and-cast)
+
+**is**
+
+```C#
+// Check type and then casts it on object ex for further use
+if(exception is RequiredFieldMissingException ex) {
+}
+```
 
 [when keyword](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/when)
 
