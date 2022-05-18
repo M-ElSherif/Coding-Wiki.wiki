@@ -1662,10 +1662,9 @@ catch (Exception exception) {
   var notificationTitle = "Insurance Import Failed";
   string notificationMessage =
     $ "Error importing patient insurance for patient ({patientId}). " +
-    $ "Please contact Phreesia support.";
+    $ "Please contact support.";
   SendErrorNotification(notificationTitle, notificationMessage, exception);
 
-  // We can still import appointment if insurance import failed.
 }
 ```
 
