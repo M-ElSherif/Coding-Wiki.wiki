@@ -1642,3 +1642,30 @@ Predicate<int> dividesByThree = (i) => i % 3 == 0;
 # TO BE CONTINUED
 
 ....
+
+## Language Reference
+
+### when (C# reference)
+
+[when keyword](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/when)
+
+```C#
+try {
+  _importMapper.MapInsurances(dataObject, patientResult.Insurances.ToList());
+} catch (RequiredFieldMissingException exception) when(exception.FieldName == nameof(Insurance.PolicyNumber) ||
+  exception.FieldName == nameof(Insurance.GroupNumber)) {
+  Logger.Warn($"Failed to map insurance to PE for patient '{patientId}'.", exception);
+}
+catch (Exception exception) {
+  Logger.Error($"Failed to map insurance to PE for patient '{patientId}'.", exception);
+
+  var notificationTitle = "Insurance Import Failed";
+  string notificationMessage =
+    $ "Error importing patient insurance for patient ({patientId}). " +
+    $ "Please contact Phreesia support.";
+  SendErrorNotification(notificationTitle, notificationMessage, exception);
+
+  // We can still import appointment if insurance import failed.
+}
+```
+
