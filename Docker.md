@@ -6,7 +6,7 @@
 
 docker build -f .\DeploymentTool\Dockerfile -t deptool1 .
 ```
-## Deploy Image into Container[
+## Deploy Image into Container
 
 [docker create container and run image](https://docs.docker.com/language/nodejs/run-containers/)
 
