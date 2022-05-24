@@ -703,6 +703,8 @@ Example
 
 ## Expando Object
 
+[MS Docs - Expando Object](https://docs.microsoft.com/en-us/dotnet/api/system.dynamic.expandoobject?view=net-6.0)
+
 - The `ExpandoObject` class allows a program to dynamically add properties to an object.
 - A program can add ExpandoObject properties to an ExpandoObject to create nested
   data structures. An ExpandoObject can also be queried using LINQ and can exposes the
