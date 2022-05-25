@@ -1,3 +1,22 @@
+# Squashing Commits 
+
+[Squashing commits](https://www.git-tower.com/learn/git/faq/git-squash)
+
+Let's say there are commits on the PR that you want to squash
+
+```bash
+git rebase -i HEAD~2
+```
+
+Commits that are picked for `squash` are squashed into the commits above them
+
+```bash
+git push origin --force
+```
+
+Force push the branch to overwrite remote branch at origin
+
+
 # Steps to fix .gitignore file not initially applied
 
 After you added the .gitignore file, run this command to clear the cache, then stage and commit again:
