@@ -436,6 +436,40 @@ Other constraints that can be used are listed below:
     }
 ```
 
+## Covariance and Contravariance
+
+(MS Doc Covariance and Contravariance)[https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/covariance-contravariance/]
+
+```C#
+private async Task<Tout> GetValueAsync<Tin, Tout>(
+    string cacheKey, Func<Task<Tin>> requestFunc, Func<Tin, Tout> getter, Func<Tin, Tin> sorter = null)
+{
+    Tout value;
+
+    if (_localCache.TryGetValue(cacheKey, out dynamic cachedValue))
+    {
+        return cachedValue;
+    }
+
+    Tin response = await requestFunc().ConfigureAwait(false);
+
+    if (sorter != null)
+    {
+        response = sorter(response);
+    }
+
+    value = getter(response);
+    if (value == null)
+    {
+        throw new InvalidOperationException($"{nameof(value)} cannot be null.");
+    }
+
+    _localCache.Add(cacheKey, value);
+
+    return value;
+}
+```
+
 ---
 
 ## **Constructors**
