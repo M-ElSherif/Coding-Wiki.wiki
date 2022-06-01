@@ -423,7 +423,7 @@ Other constraints that can be used are listed below:
 
 ### **Variant Generic Interfaces**
 
-[Creating Variant Generic Interfaces](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/covariance-contravariance/creating-variant-generic-interfaces#:~:text=Covariance%20allows%20interface%20methods%20to,specified%20by%20the%20generic%20parameters.)
+(Creating Variant Generic Interfaces)[https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/covariance-contravariance/creating-variant-generic-interfaces#:~:text=Covariance%20allows%20interface%20methods%20to,specified%20by%20the%20generic%20parameters.]
 
 ```C#
     public interface IModelMapper <out T, in TU>
