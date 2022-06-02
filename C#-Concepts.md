@@ -12,6 +12,7 @@
 
 ### Callbacks
 [Using Callbacks with Moq](http://www.blackwasp.co.uk/MoqCallbacks.aspx)
+
 https://makolyte.com/moq-how-to-use-callback-to-capture-parameters-passed-to-mocked-methods/
 
 # Parallel & Asynchronous Programming
