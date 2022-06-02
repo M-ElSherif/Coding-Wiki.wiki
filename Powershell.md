@@ -21,6 +21,12 @@ Example
 ```powershell
 get -command -noun file, printer
 ```
+# Killing a task
+Get the process number (PID) from task manager
+
+```powershell
+taskkill /f /PID 7632
+```
 
 # Controlling task running
 
