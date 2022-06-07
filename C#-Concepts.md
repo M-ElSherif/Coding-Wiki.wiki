@@ -349,7 +349,9 @@ Casting used to obtain numeric value held in an enum variable
 
 ## Generic Types
 
-Generic types are used extensively in C# collections, such as with the List and
+- A generic type declares type parameters—placeholder types to be filled in by the
+consumer of the generic type, which supplies the type arguments
+- Generic types are used extensively in C# collections, such as with the List and
 Dictionary classes. They allow you to create a List of any type of data, or a
 Dictionary of any type, indexed on any type.
 
@@ -358,44 +360,64 @@ Dictionary of any type, indexed on any type.
 ```C#
 using System;
 
-namespace LISTING_2_6_Using_generic_types
-{
-    class Program
-    {
-        class MyStack<T> where T:class
-        {
-            int stackTop = 0;
-            T[] items = new T[100];
+class Program {
+  class MyStack < T > where T: class {
+    int stackTop = 0;
+    T[] items = new T[100];
 
-            public void Push(T item)
-            {
-                if (stackTop == items.Length)
-                    throw new Exception("Stack full");
-                items[stackTop] = item;
-                stackTop++;
-            }
-
-            public T Pop()
-            {
-                if (stackTop == 0)
-                    throw new Exception("Stack empty");
-                stackTop--;
-                return items[stackTop];
-            }
-        }
-
-        static void Main(string[] args)
-        {
-            MyStack<string> nameStack = new MyStack<string>();
-            nameStack.Push("Rob");
-            nameStack.Push("Mary");
-            Console.WriteLine(nameStack.Pop());
-            Console.WriteLine(nameStack.Pop());
-            Console.ReadKey();
-        }
+    public void Push(T item) {
+      if (stackTop == items.Length)
+        throw new Exception("Stack full");
+      items[stackTop] = item;
+      stackTop++;
     }
+
+    public T Pop() {
+      if (stackTop == 0)
+        throw new Exception("Stack empty");
+      stackTop--;
+      return items[stackTop];
+    }
+  }
+
+  static void Main(string[] args) {
+    MyStack < string > nameStack = new MyStack < string > ();
+    nameStack.Push("Rob");
+    nameStack.Push("Mary");
+    Console.WriteLine(nameStack.Pop());
+    Console.WriteLine(nameStack.Pop());
+    Console.ReadKey();
+  }
+}
+
+```
+
+## Generic Methods
+- A generic method declares type parameters within the signature of a method. With generic methods, many fundamental algorithms can be implemented in a general-purpose way. Here is a generic method that swaps the contents of two variables of any type T:
+
+```C#
+static void Swap < T > (ref T a, ref T b) {
+  T temp = a;
+  a = b;
+  b = temp;
 }
 ```
+
+- Generally, there is no need to supply type arguments to a generic method, because
+the compiler can implicitly infer the type. If there is ambiguity, generic methods can
+be called with type arguments as follows:
+
+```C#
+Swap<int> (ref x, ref y);
+```
+- Within a generic type, a method is not classed as generic unless it introduces type
+parameters (with the angle bracket syntax). The Pop method in our generic stack
+merely uses the type’s existing type parameter, T, and is not classed as a generic
+method.
+- Methods and types are the only constructs that can introduce type parameters.
+Properties, indexers, events, fields, constructors, operators, and so on cannot
+declare type parameters, although they can partake in any type parameters already
+declared by their enclosing type
 
 ## Generic Constraints
 
