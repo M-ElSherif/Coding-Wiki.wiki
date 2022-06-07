@@ -349,6 +349,8 @@ Casting used to obtain numeric value held in an enum variable
 
 ## Generic Types
 
+[Generics MS Docs](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/generic-type-parameters)
+
 - A generic type declares type parameters—placeholder types to be filled in by the
 consumer of the generic type, which supplies the type arguments
 - Generic types are used extensively in C# collections, such as with the List and
