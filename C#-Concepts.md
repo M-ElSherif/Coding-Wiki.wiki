@@ -1,6 +1,10 @@
 [C# Documentation](https://docs.microsoft.com/en-us/dotnet/csharp/)
 [.NET Documentation](https://docs.microsoft.com/en-us/dotnet/fundamentals/)
 
+# Contextual Keywords
+
+[keyword: when](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/when)
+
 # Testing
 
 ## Unit Testing
