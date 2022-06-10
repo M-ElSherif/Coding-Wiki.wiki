@@ -16,6 +16,12 @@ git push origin --force
 
 Force push the branch to overwrite remote branch at origin
 
+Abort rebase:
+
+```bash
+git rebase --abort
+```
+
 
 # Steps to fix .gitignore file not initially applied
 
