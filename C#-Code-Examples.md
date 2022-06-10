@@ -77,6 +77,8 @@ namespace PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Tests.Integra
 
 ## JToken Deserialization
 
+- [Serialization Error Handling](https://www.newtonsoft.com/json/help/html/SerializationErrorHandling.htm)
+
 - This is an example of converting a JObject into an Object, while handling exception that can occur during deserialization
 
 ```C#
