@@ -75,6 +75,35 @@ namespace PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Tests.Integra
 
 # **Serialize and Deserialize**
 
+## JToken Deserialization
+
+- This is an example of converting a JObject into an Object, while handling exception that can occur during deserialization
+
+```C#
+    protected static T DeserializeJObject<T>(JObject jObject)
+    {
+        if (jObject == null)
+        {
+            throw new ArgumentNullException($"No JSON object was provided: {nameof(jObject)}");
+        }
+
+        T alert = jObject.ToObject<T>(JsonSerializer.Create(new JsonSerializerSettings()
+        {
+            Error = delegate (object sender, ErrorEventArgs args)
+            {
+                Exception exception = args.ErrorContext.Error;
+                if (!(exception is FormatException))
+                {
+                    throw exception;
+                }
+                args.ErrorContext.Handled = true;
+            }
+        }));
+
+        return alert;
+    }
+```
+
 ## JSON to CSV
 [Source](https://stackoverflow.com/a/58035299)
 
