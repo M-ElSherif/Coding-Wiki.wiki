@@ -22,7 +22,7 @@
 
 [https://reactjs.org/docs/conditional-rendering.html](https://reactjs.org/docs/conditional-rendering.html)
 
-# SETUP
+# REACT SETUP
 
 ## Create react app typescript
 
