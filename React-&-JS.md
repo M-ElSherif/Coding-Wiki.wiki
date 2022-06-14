@@ -10,8 +10,6 @@
 
 [React TypeScript Docs](https://react-typescript-cheatsheet.netlify.app/docs/basic/setup)
 
-[fetch async/await to interact with API](https://dmitripavlutin.com/javascript-fetch-async-await/)
-
 ## Class components vs. Functional components
 
 [https://reactjs.org/docs/components-and-props.html](https://reactjs.org/docs/components-and-props.html)
@@ -21,6 +19,12 @@
 ## Conditional Rendering
 
 [https://reactjs.org/docs/conditional-rendering.html](https://reactjs.org/docs/conditional-rendering.html)
+
+# API Requests
+
+[fetch async/await to interact with API](https://dmitripavlutin.com/javascript-fetch-async-await/)
+
+...
 
 # REACT SETUP
 
