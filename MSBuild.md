@@ -14,7 +14,7 @@ Path: `C:\Program Files\Microsoft Visual Studio\2022\Professional\MSBuild\Curren
 
 - Alternatively, use `Invoke-MsBuild`
 
-(Invoke-MsBuild)[https://www.powershellgallery.com/packages/Invoke-MsBuild/2.7.1]
+[Invoke-MsBuild](https://www.powershellgallery.com/packages/Invoke-MsBuild/2.7.1)
 
 ## Adding App Version to User-Agent Request Header
 
