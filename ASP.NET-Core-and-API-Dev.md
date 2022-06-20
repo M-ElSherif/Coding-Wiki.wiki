@@ -29,13 +29,25 @@ https://github.com/M-ElSherif/CoreCodeCamp
 
 [Request Headers explained](https://developer.mozilla.org/en-US/docs/Glossary/Request_header)
 
+#### **Accept**
+
+[Accept](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Accept)
+
+The Accept request HTTP header indicates which content types, expressed as [MIME types](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types), the client is able to understand
+
+An example of Accept header being set:
+
+```C#
+HttpClientWrapper.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+```
+
 #### **User-Agent**
 
 [User-Agent](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/User-Agent)
 
 Setting the request header within an C# API done using the [HttpClient.DefaultRequestHeaders Property](https://docs.microsoft.com/en-us/dotnet/api/system.net.http.httpclient.defaultrequestheaders?view=net-6.0#system-net-http-httpclient-defaultrequestheaders) property . 
 
-An example of the user agent being set. Set method has multiple overloads [ProductInfoHeaderValue](https://docs.microsoft.com/en-us/dotnet/api/system.net.http.headers.productinfoheadervalue?view=net-6.0) object:
+An example of the User-Agent being set. Set method has multiple overloads [ProductInfoHeaderValue](https://docs.microsoft.com/en-us/dotnet/api/system.net.http.headers.productinfoheadervalue?view=net-6.0) object:
 
 ```C#
 private readonly string _productName = "ExampleApp";
