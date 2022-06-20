@@ -5,6 +5,8 @@
 
 [keyword: when](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/when)
 
+[keyword: params](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/params)
+
 # Testing
 
 ## Unit Testing
