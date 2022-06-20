@@ -7,6 +7,30 @@
 
 [keyword: params](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/params)
 
+The params modifier, if applied to the last parameter of a method, allows the
+method to accept any number of arguments of a particular type. The parameter type
+must be declared as an array, as shown in the following example:
+
+```C#
+int total = Sum(1, 2, 3, 4);
+Console.WriteLine(total); // 10
+// The call to Sum above is equivalent to:
+int total2 = Sum(new int[] {1,2,3,4});
+
+int Sum(params int[] ints) {
+   int sum = 0;
+   for (int i = 0; i < ints.Length; i++)
+      sum += ints[i]; // Increase sum by ints[i]
+   return sum;
+}
+```
+
+When you call a method with a params parameter, you can pass in:
+
+A comma-separated list of arguments of the type of the array elements.
+An array of arguments of the specified type.
+No arguments. If you send no arguments, the length of the params list is zero.
+
 # Testing
 
 ## Unit Testing
