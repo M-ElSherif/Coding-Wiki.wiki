@@ -3,6 +3,23 @@
 
 # Contextual Keywords
 
+[keyword: ref](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/ref)
+
+To pass by reference, C# provides the ref parameter modifier. In the following
+example, p and x refer to the same memory locations:
+
+```C#
+int x = 8;
+Foo(ref x); // Ask Foo to deal directly with x
+Console.WriteLine(x); // x is now 9
+
+static void Foo(ref int p) {
+  p = p + 1; // Increment p by 1
+  Console.WriteLine(p); // Write p to screen
+}
+```
+
+
 [keyword: when](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/when)
 
 [keyword: params](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/params)
