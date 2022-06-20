@@ -27,7 +27,7 @@ https://github.com/M-ElSherif/CoreCodeCamp
 
 ### Request Headers
 
-[Request Headers](https://developer.mozilla.org/en-US/docs/Glossary/Request_header)
+[Request Headers explained](https://developer.mozilla.org/en-US/docs/Glossary/Request_header)
 
 #### **User-Agent**
 
