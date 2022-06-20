@@ -2,6 +2,10 @@
 
 [msbuildtasks](https://github.com/loresoft/msbuildtasks#getting-started)
 
+## How MSBuild builds projects
+
+https://docs.microsoft.com/en-us/visualstudio/msbuild/build-process-overview?view=vs-2022
+
 ## Running `msbuild` locally on Powershell / CMD
 
 [run msbuild from command line](https://stackoverflow.com/questions/6319274/how-do-i-run-msbuild-from-the-command-line-using-windows-sdk-7-1)
