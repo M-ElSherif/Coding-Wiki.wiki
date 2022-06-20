@@ -4,7 +4,7 @@
 
 [ASP.Net Core 6.0 Fundamentals Overview](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/?view=aspnetcore-6.0&tabs=windows)
 
-## **Example API App**
+## **Example API Application**
 
 https://github.com/M-ElSherif/CoreCodeCamp
 
