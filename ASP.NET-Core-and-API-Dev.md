@@ -29,9 +29,21 @@ https://github.com/M-ElSherif/CoreCodeCamp
 
 [Request Headers](https://developer.mozilla.org/en-US/docs/Glossary/Request_header)
 
-#### **User-Agent Request Header**
+#### **User-Agent**
 
 [User-Agent](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/User-Agent)
+
+Setting the request header within an C# API done using the `HttpClient.DefaultRequestHeaders` property [HttpClient.DefaultRequestHeaders Property](https://docs.microsoft.com/en-us/dotnet/api/system.net.http.httpclient.defaultrequestheaders?view=net-6.0#system-net-http-httpclient-defaultrequestheaders). 
+
+An example of the user agent being set. Set method has multiple overloads `ProductInfoHeaderValue` object [ProductInfoHeaderValue]https://docs.microsoft.com/en-us/dotnet/api/system.net.http.headers.productinfoheadervalue?view=net-6.0):
+
+```C#
+private readonly string _productName = "ExampleApp";
+private readonly string _productVersion = "5.1"
+
+HttpClientWrapper.DefaultRequestHeaders.UserAgent.Add(new ProductInfoHeaderValue(_productName, _productVersion));
+```
+
 
 ## Controllers
 
