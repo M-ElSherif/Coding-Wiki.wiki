@@ -1774,10 +1774,6 @@ Predicate<int> dividesByThree = (i) => i % 3 == 0;
 
 ....
 
-# TO BE CONTINUED
-
-....
-
 ## Language Reference
 
 ### Type-testing operators and cast expression (C# reference)
