@@ -398,7 +398,27 @@ Casting used to obtain numeric value held in an enum variable
 
 ## **Reference Types**
 
-...
+## [Record](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/record)
+
+A record is a special kind of class that’s designed to work well with immutable (readonly)
+data. Its most useful feature is nondestructive mutation; however, records are
+also useful in creating types that just combine or hold data. In simple cases, they
+eliminate boilerplate code while honoring the equality semantics most suitable for
+immutable types.
+
+A record definition is like a class definition, and can contain the same kinds of
+members, including fields, properties, methods, and so on. Records can implement
+interfaces and subclass other records (but not classes).
+
+```C#
+record Point
+{
+   public Point (double x, double y) => (X, Y) = (x, y);
+   public double X { get; init; }
+   public double Y { get; init; }
+}
+```
+
 
 ## Generic Types
 
