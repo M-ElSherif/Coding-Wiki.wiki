@@ -539,6 +539,8 @@ Other constraints that can be used are listed below:
 
 [MS Doc Covariance and Contravariance](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/covariance-contravariance/)
 
+Example that shows Variance and Covariance in method and parameter delegates:
+
 ```C#
 private async Task<Tout> GetValueAsync<Tin, Tout>(
     string cacheKey, Func<Task<Tin>> requestFunc, Func<Tin, Tout> getter, Func<Tin, Tin> sorter = null)
