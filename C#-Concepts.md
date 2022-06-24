@@ -20,7 +20,7 @@ static void Foo(ref int p) {
 ```
 
 Now assigning p a new value changes the contents of x. Notice how the ref modifier
-is required both when writing and when calling the method.4 This makes it very
+is required both when writing and when calling the method. This makes it very
 clear what’s going on.
 
 [keyword: when](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/when)
