@@ -56,7 +56,7 @@ npm uninstall -g create-react-app
 ```jsx
 npm config set registry http://registry.npmjs.org/
 ```
-After install revert to 
+3) After install revert to 
 ```jsx
 npm config set registry https://registry.npmjs.org/
 ```
