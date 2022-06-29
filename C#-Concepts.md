@@ -468,7 +468,7 @@ class Program {
 ```
 
 ## Generic Methods
-- A generic method declares type parameters within the signature of a method. With generic methods, many fundamental algorithms can be implemented in a general-purpose way. Here is a generic method that swaps the contents of two variables of any type T:
+A generic method declares type parameters within the signature of a method. With generic methods, many fundamental algorithms can be implemented in a general-purpose way. Here is a generic method that swaps the contents of two variables of any type T:
 
 ```C#
 static void Swap < T > (ref T a, ref T b) {
