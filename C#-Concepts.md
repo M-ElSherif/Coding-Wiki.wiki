@@ -478,26 +478,27 @@ static void Swap < T > (ref T a, ref T b) {
 }
 ```
 
-- Generally, there is no need to supply type arguments to a generic method, because
+Generally, there is no need to supply type arguments to a generic method, because
 the compiler can implicitly infer the type. If there is ambiguity, generic methods can
 be called with type arguments as follows:
 
 ```C#
 Swap<int> (ref x, ref y);
 ```
-- Within a generic type, a method is not classed as generic unless it introduces type
+Within a generic type, a method is not classed as generic unless it introduces type
 parameters (with the angle bracket syntax). The Pop method in our generic stack
 merely uses the type’s existing type parameter, T, and is not classed as a generic
 method.
-- Methods and types are the only constructs that can introduce type parameters.
+
+Methods and types are the only constructs that can introduce type parameters.
 Properties, indexers, events, fields, constructors, operators, and so on cannot
 declare type parameters, although they can partake in any type parameters already
 declared by their enclosing type
 
 ## Generic Constraints
 
-https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/new-constraint
-https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/where-generic-type-constraint
+[new generic Constraint](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/new-constraint)
+[where generic Constraint](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/where-generic-type-constraint)
 
 - Referring to [Example](#2-6), `MyStack` can hold any type of data.
 - If you want to restrict it to only
