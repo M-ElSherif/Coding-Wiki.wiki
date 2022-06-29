@@ -498,6 +498,7 @@ declared by their enclosing type
 ## Generic Constraints
 
 [new generic Constraint](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/new-constraint)
+
 [where generic Constraint](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/where-generic-type-constraint)
 
 - Referring to [Example](#2-6), `MyStack` can hold any type of data.
