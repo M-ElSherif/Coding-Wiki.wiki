@@ -1,1 +1,1 @@
-Personal engineering notes, examples and everything else.
+Engineering notes, examples and everything else.
