@@ -38,7 +38,7 @@ The goal is to add the application's version, which in this case is the Bamboo b
 
 Configuration files are standard XML files that you can use to change settings and set policies for your apps.
 
-Example App.config file:
+Example `App.config` file:
 
 ```XML
 <?xml version="1.0" encoding="utf-8" ?>
@@ -57,7 +57,24 @@ Use `ConfigurationManager` class to get config file data
 sAttr = ConfigurationManager.AppSettings.Get("Key0");
 ```
 
+## .NET Core
 
+`System.Configuration.ConfigurationManager` not readily available. Must get Nuget package for this extension.
+
+For test projects, you will run into an issue where the `App.config` file is not identified. The following helps correct the name of the config file to work within the test project.
+
+Reference: https://stackoverflow.com/a/59260475
+
+After adding the manual `App.config` file to the project, add the following build target to the `cs.proj` file
+
+```XML
+<Target Name="CopyCustomContent" AfterTargets="AfterBuild">
+    <!-- Command Line (dotnet test) -->
+    <Copy SourceFiles="App.config" DestinationFiles="$(OutDir)\testhost.dll.config" />
+    <!-- Visual Studio Test Explorer -->
+    <Copy SourceFiles="App.config" DestinationFiles="$(OutDir)\testhost.x86.dll.config" />
+</Target>
+```
 
 
 
