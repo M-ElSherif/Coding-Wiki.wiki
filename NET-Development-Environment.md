@@ -26,6 +26,37 @@ Alternatively, use `Invoke-MsBuild`:
 
 The goal is to add the application's version, which in this case is the Bamboo build number, and set it to the `User-agent` request header for outgoing HTTP calls. 
 
+# App.config
+
+## .NET Framework
+
+[Add config file to C# project](https://docs.microsoft.com/en-us/visualstudio/ide/how-to-add-app-config-file?view=vs-2022)
+
+[Configuration file schema](https://docs.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/)
+
+[Use Visual C# to store and retrieve custom information from an application configuration file](https://docs.microsoft.com/en-us/troubleshoot/developer/visualstudio/csharp/language-compilers/store-custom-information-config-file)
+
+Configuration files are standard XML files that you can use to change settings and set policies for your apps.
+
+Example App.config file:
+
+```XML
+<?xml version="1.0" encoding="utf-8" ?>
+<configuration>
+    <appSettings>
+        <add key="Key0" value="0" />
+        <add key="Key1" value="1" />
+        <add key="Key2" value="2" />
+    </appSettings>
+</configuration>
+```
+
+Use `ConfigurationManager` class to get config file data
+
+```C#
+sAttr = ConfigurationManager.AppSettings.Get("Key0");
+```
+
 
 
 
