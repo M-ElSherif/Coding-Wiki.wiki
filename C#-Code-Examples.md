@@ -523,6 +523,7 @@ The JSON file containing an array is dynamic and may have any number of fields
 ## **Get File Path**
 
 - Ensure that the file is copied to output directory (VS studio file properties) first
+- `appPath` below will get `C:\Devwork\stash\ecwapptgen\CreateApptsUtility.Tests\bin\Debug\net6.0\` in a `Debug` build for example
 
 ```C#
 namespace ConsoleApp
