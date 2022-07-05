@@ -1813,3 +1813,19 @@ catch (Exception exception) {
 }
 ```
 
+# Data Strucutures
+
+## Use HashSet instead of List
+
+Instead of:
+
+`var filterNames = documentFilterNames.Trim().Split(',').ToList();`
+
+Do instead:
+
+`var filterNames = new HashSet<string>(documentFilterNames.Trim().Split(','));`
+
+`HashSet.Contains` will be O(1) complexity instead of O(n)
+
+
+
