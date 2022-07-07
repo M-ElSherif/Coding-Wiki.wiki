@@ -1,26 +1,6 @@
 [C# Documentation](https://docs.microsoft.com/en-us/dotnet/csharp/)
 [.NET Documentation](https://docs.microsoft.com/en-us/dotnet/fundamentals/)
 
-# Expression-bodied Members
-expression-bodied “fat-arrow” syntax for methods, read-only
-properties, operators, and indexers. C# 7 extends this to constructors, read/write
-properties, and finalizers:
-
-```C#
-public class Person {
-  string name;
-
-  public Person(string name) => Name = name;
-
-  public string Name {
-    get => name;
-    set => name = value ?? "";
-  }
-
-  ~Person() => Console.WriteLine("finalize");
-}
-```
-
 # Contextual Keywords
 
 [keyword: ref](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/ref)
@@ -1799,6 +1779,30 @@ Predicate<int> dividesByThree = (i) => i % 3 == 0;
 ....
 
 ## Language Reference
+
+### lock statement
+
+https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/statements/lock
+
+### Expression-bodied Members
+expression-bodied “fat-arrow” syntax for methods, read-only
+properties, operators, and indexers. C# 7 extends this to constructors, read/write
+properties, and finalizers:
+
+```C#
+public class Person {
+  string name;
+
+  public Person(string name) => Name = name;
+
+  public string Name {
+    get => name;
+    set => name = value ?? "";
+  }
+
+  ~Person() => Console.WriteLine("finalize");
+}
+```
 
 ### Type-testing operators and cast expression (C# reference)
 
