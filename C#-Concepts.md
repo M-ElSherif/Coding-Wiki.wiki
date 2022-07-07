@@ -1780,6 +1780,14 @@ Predicate<int> dividesByThree = (i) => i % 3 == 0;
 
 ## Language Reference
 
+### Activator
+
+https://docs.microsoft.com/en-us/dotnet/api/system.activator?view=net-6.0
+
+#### Activator.CreateInstance Method
+
+https://docs.microsoft.com/en-us/dotnet/api/system.activator.createinstance?view=net-6.0
+
 ### lock statement
 
 https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/statements/lock
@@ -1837,7 +1845,7 @@ catch (Exception exception) {
 }
 ```
 
-# Data Strucutures
+# Data Structures
 
 ## Use HashSet instead of List
 
