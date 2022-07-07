@@ -1788,6 +1788,11 @@ https://docs.microsoft.com/en-us/dotnet/api/system.activator?view=net-6.0
 
 https://docs.microsoft.com/en-us/dotnet/api/system.activator.createinstance?view=net-6.0
 
+```C#
+object[] parameters = { _notificationManagerFacade.Object, _timeMock.Object, _dateTimeCacheMock.Object };
+_handler = (T)Activator.CreateInstance(typeof(T), parameters);
+```
+
 ### lock statement
 
 https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/statements/lock
