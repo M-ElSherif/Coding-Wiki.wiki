@@ -8,7 +8,7 @@ https://docs.microsoft.com/en-us/visualstudio/msbuild/build-process-overview?vie
 
 ## Running `msbuild` locally on Powershell / CMD
 
-[run msbuild from command line](https://stackoverflow.com/questions/6319274/how-do-i-run-msbuild-from-the-command-line-using-windows-sdk-7-1)
+[Run msbuild from command line](https://stackoverflow.com/a/12608705)
 
 To enable msbuild in Command Prompt, you simply have to add the directory of the msbuild.exe install on your machine to the PATH environment variable.
 
