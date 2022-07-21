@@ -112,8 +112,10 @@ Example additions to `.csproj` file to alter publishing options:
 ## VS Code
 Using a new Powershell instance within the VS Code Terminal window, or externally, navigate the current directory containing the startup project and run the following command:
 
+This will clean the release files compiled and generated and will then proceed to publish the application in release configuration:
+
 ```PS
-dotnet publish --arch x64 --configuration Release
+dotnet clean --configuration Release; dotnet publish --arch x64 --configuration Release
 ```
 More info here:
 
