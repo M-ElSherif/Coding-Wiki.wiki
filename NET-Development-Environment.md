@@ -118,6 +118,7 @@ dotnet publish --arch x64 --configuration Release
 More info here:
 
 [Publish a .NET console application using Visual Studio Code](https://docs.microsoft.com/en-us/dotnet/core/tutorials/publishing-with-visual-studio-code?pivots=dotnet-6-0)
+
 [dotnet publish command](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-publish)
 
 # TODO
