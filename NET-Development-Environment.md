@@ -22,10 +22,6 @@ Alternatively, use `Invoke-MsBuild`:
 
 [Invoke-MsBuild](https://www.powershellgallery.com/packages/Invoke-MsBuild/2.7.1)
 
-## Adding App Version to User-Agent Request Header
-
-The goal is to add the application's version, which in this case is the Bamboo build number, and set it to the `User-agent` request header for outgoing HTTP calls. 
-
 # App.config
 
 ## .NET Framework
