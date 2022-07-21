@@ -80,5 +80,13 @@ After adding the manual `App.config` file to the project, add the following buil
 </Target>
 ```
 
+## Adding App Version to User-Agent Request Header
+
+The goal is to add the application's version, which in this case is the Bamboo build number, and set it to the `User-agent` request header for outgoing HTTP calls. 
+
+# TODO
+- Notes on building project locally using msbuild (Build.proj file, MSBuild community tasks, example target task, the build_psscript)
+- Add notes about assemblyinfo file and the example of adding an app version to User-agent request header
+
 
 
