@@ -82,6 +82,33 @@ After adding the manual `App.config` file to the project, add the following buil
 
 The goal is to add the application's version, which in this case is the Bamboo build number, and set it to the `User-agent` request header for outgoing HTTP calls. 
 
+# Publishing Application Locally
+
+## Visual Studio
+
+The following instructions provide the general steps to publish the tool into an executable file on the desired local folder using Visual Studio 2022. 
+
+[Publish an application using VS](https://docs.microsoft.com/en-us/dotnet/core/tutorials/publishing-with-visual-studio?pivots=dotnet-6-0)
+
+Changes are made to the publish profile settings however to produce a single file .exe that has a target runtime of "win-x64". Refer to the below image for the Profile settings.
+
+Example additions to `.csproj` file 
+
+```XML
+...
+<PropertyGroup>
+	<OutputType>WinExe</OutputType>
+	<TargetFramework>net6.0-windows</TargetFramework>
+	<Nullable>enable</Nullable>
+	<UseWindowsForms>true</UseWindowsForms>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<StartupObject>CreateApptsUtilityGUI.Program</StartupObject>
+	<PublishSingleFile>true</PublishSingleFile>
+	<DebugType>embedded</DebugType>
+</PropertyGroup>
+...
+```
+
 # TODO
 - Notes on building project locally using msbuild (Build.proj file, MSBuild community tasks, example target task, the build_psscript)
 - Notes on Build.proj schema and links to the schema attributes that can be used
