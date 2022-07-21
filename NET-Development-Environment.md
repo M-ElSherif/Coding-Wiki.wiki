@@ -82,6 +82,7 @@ The goal is to add the application's version, which in this case is the Bamboo b
 
 # TODO
 - Notes on building project locally using msbuild (Build.proj file, MSBuild community tasks, example target task, the build_psscript)
+- Notes on Build.proj schema and links to the schema attributes that can be used
 - Add notes about assemblyinfo file and the example of adding an app version to User-agent request header
 
 
