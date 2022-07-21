@@ -63,6 +63,12 @@ sAttr = ConfigurationManager.AppSettings.Get("Key0");
 
 https://www.nuget.org/packages/System.Configuration.ConfigurationManager/
 
+### Troubleshooting
+
+For test projects, you will run into an issue where the `App.config` file is not identified. The following helps correct the name of the config file to work within the test project.
+
+Reference: https://stackoverflow.com/a/59260475
+
 After adding the manual `App.config` file to the project, add the following build target to the `cs.proj` file. This will copy the `App.config` file to the output directory and rename it accordingly to be read by the `dotnet test run`
 
 ```XML
@@ -73,12 +79,6 @@ After adding the manual `App.config` file to the project, add the following buil
     <Copy SourceFiles="App.config" DestinationFiles="$(OutDir)\testhost.x86.dll.config" />
 </Target>
 ```
-
-### Troubleshooting
-
-For test projects, you will run into an issue where the `App.config` file is not identified. The following helps correct the name of the config file to work within the test project.
-
-Reference: https://stackoverflow.com/a/59260475
 
 
 
