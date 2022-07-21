@@ -61,6 +61,8 @@ sAttr = ConfigurationManager.AppSettings.Get("Key0");
 
 `System.Configuration.ConfigurationManager` not readily available. Must get Nuget package for this extension.
 
+https://www.nuget.org/packages/System.Configuration.ConfigurationManager/
+
 After adding the manual `App.config` file to the project, add the following build target to the `cs.proj` file. This will copy the `App.config` file to the output directory and rename it accordingly to be read by the `dotnet test run`
 
 ```XML
