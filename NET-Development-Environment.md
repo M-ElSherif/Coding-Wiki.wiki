@@ -92,7 +92,7 @@ The following instructions provide the general steps to publish the tool into an
 
 Changes are made to the publish profile settings however to produce a single file .exe that has a target runtime of "win-x64". Refer to the below image for the Profile settings.
 
-Example additions to `.csproj` file 
+Example additions to `.csproj` file to alter publishing options:
 
 ```XML
 ...
@@ -108,6 +108,17 @@ Example additions to `.csproj` file
 </PropertyGroup>
 ...
 ```
+
+## VS Code
+Using a new Powershell instance within the VS Code Terminal window, or externally, navigate the current directory containing the startup project and run the following command:
+
+```PS
+dotnet publish --arch x64 --configuration Release
+```
+More info here:
+
+[Publish a .NET console application using Visual Studio Code](https://docs.microsoft.com/en-us/dotnet/core/tutorials/publishing-with-visual-studio-code?pivots=dotnet-6-0)
+[dotnet publish command](https://docs.microsoft.com/en-us/dotnet/core/tools/dotnet-publish)
 
 # TODO
 - Notes on building project locally using msbuild (Build.proj file, MSBuild community tasks, example target task, the build_psscript)
