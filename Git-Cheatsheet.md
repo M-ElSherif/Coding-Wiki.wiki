@@ -1,3 +1,9 @@
+# Delete Branch
+
+```bash
+git branch -D old-branch
+```
+
 # Squashing Commits 
 
 [Squashing commits](https://www.git-tower.com/learn/git/faq/git-squash)
