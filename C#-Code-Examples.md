@@ -549,3 +549,34 @@ namespace ConsoleApp
     }
 }
 ```
+
+# TODO
+
+- Notes on JArrayExtensions for newtonsoft library
+```C#
+    public static class JArrayExtensions
+    {
+        public static bool TryGetJObject(this JArray jArray, string key, string value, out JObject outJObject)
+        {
+            outJObject = default;
+            foreach (JToken jToken in jArray)
+            {
+                var jObject = (JObject)jToken;
+                if (jObject.TryGetValue(key.ToLowerInvariant(), out JToken tokenValue))
+                {
+                    var tkValue = tokenValue.Value<string>()?.ToLowerInvariant();
+                    if (string.IsNullOrEmpty(tkValue) || !tkValue.Equals(value.ToLowerInvariant()))
+                    {
+                        continue;
+                    }
+                    outJObject = jObject;
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+}
+```
+
+- Add notes on TestFile helpers that we use in testing. These methods are invaluable, especially the use of the `Func` delegate parameter to prepare the json data
