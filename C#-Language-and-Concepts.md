@@ -4,7 +4,7 @@
 
 # Contextual Keywords
 
-#[keyword: ref](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/ref)
+## [keyword: ref](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/ref)
 
 To pass by reference, C# provides the ref parameter modifier. In the following
 example, p and x refer to the same memory locations:
@@ -24,9 +24,9 @@ Now assigning p a new value changes the contents of x. Notice how the ref modifi
 is required both when writing and when calling the method. This makes it very
 clear what’s going on.
 
-[keyword: when](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/when)
+## [keyword: when](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/when)
 
-[keyword: params](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/params)
+## [keyword: params](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/params)
 
 The params modifier, if applied to the last parameter of a method, allows the
 method to accept any number of arguments of a particular type. The parameter type
