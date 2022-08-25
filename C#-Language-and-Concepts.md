@@ -4,7 +4,7 @@
 
 # Contextual Keywords
 
-- [keyword: ref](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/ref)
+#[keyword: ref](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/ref)
 
 To pass by reference, C# provides the ref parameter modifier. In the following
 example, p and x refer to the same memory locations:
