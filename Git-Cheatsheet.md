@@ -1,3 +1,7 @@
+# Merge conflict
+
+![image](https://user-images.githubusercontent.com/48065693/186735882-93c3bc2e-8c07-417f-a97e-16910bf7a414.png)
+
 # Delete Branch
 
 ```bash
