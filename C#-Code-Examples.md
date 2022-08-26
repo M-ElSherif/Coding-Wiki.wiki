@@ -518,7 +518,7 @@ The JSON file containing an array is dynamic and may have any number of fields
     }
 ```
 
-# **File I/O**
+# 3. **File I/O**
 
 ## **Get File Path**
 
