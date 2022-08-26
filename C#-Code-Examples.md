@@ -1,6 +1,6 @@
 
 
-# **Unit Testing - NUnit**
+# 1. **Unit Testing - NUnit**
 
 ## Alternative way to provide test data that changes based on environment
 
@@ -73,7 +73,7 @@ namespace PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Tests.Integra
 
 ```
 
-# **Serialize and Deserialize**
+# 2. **Serialize and Deserialize**
 
 ## JToken Deserialization
 
