@@ -570,8 +570,9 @@ var list.AddRange(resource?.ReactionR4?.Select(r => r?.Description)
 # TODO
 
 - Notes on JArrayExtensions for newtonsoft library
+
 ```C#
-    public static class JArrayExtensions
+    public static class JArrayTools
     {
         public static bool TryGetJObject(this JArray jArray, string key, string value, out JObject outJObject)
         {
