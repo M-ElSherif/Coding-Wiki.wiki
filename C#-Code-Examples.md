@@ -550,6 +550,23 @@ namespace ConsoleApp
 }
 ```
 
+# 4. **LINQ Utility**
+
+## Using a `Select` and `Where` LINQ
+
+The following retrieves a list of descriptions from the reactions, and then creates a list of attribute objects based on each description object using the second `select` clause
+
+```C#
+var list.AddRange(resource?.ReactionR4?.Select(r => r?.Description)
+  .Where(s => !string.IsNullOrEmpty(s)).Distinct().Select(description =>
+    new Attribute {
+      Category = CategoryTypeName,
+        Description = description
+    }).ToList() ??
+  new List <Attribute>());
+```
+
+
 # TODO
 
 - Notes on JArrayExtensions for newtonsoft library
