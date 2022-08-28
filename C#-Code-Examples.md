@@ -75,7 +75,7 @@ namespace PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Tests.Integra
 
 # 2. **Serialize and Deserialize**
 
-## JToken Deserialization
+## **JToken Deserialization**
 
 [Serialization Error Handling](https://www.newtonsoft.com/json/help/html/SerializationErrorHandling.htm)
 
@@ -106,7 +106,28 @@ This is an example of converting a JObject into an Object, while handling except
     }
 ```
 
-## JSON to CSV
+## **Deserializing enum within class to string**
+
+Use the `StringEnumConverter` class [StringEnumConverter](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_Converters_StringEnumConverter.htm)
+
+Can use as an attribute
+
+```C#
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+
+[JsonConverter(typeof(StringEnumConverter))]
+public Gender Gender { get; set; }
+```
+
+Or assign to serializer
+
+```C#
+serializer.Converters.Add(new Newtonsoft.Json.Converters.StringEnumConverter());
+```
+
+
+## **JSON to CSV**
 [Source](https://stackoverflow.com/a/58035299)
 
 The JSON file containing an array is dynamic and may have any number of fields
@@ -130,7 +151,7 @@ The JSON file containing an array is dynamic and may have any number of fields
     }
 ```
 
-## TestDataManager to dynamically deal with json test data
+## **TestDataManager to dynamically deal with json test data**
 
 ```csharp
     internal class TestDataManager
