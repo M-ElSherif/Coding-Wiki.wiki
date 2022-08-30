@@ -589,6 +589,8 @@ The JSON file containing an array is dynamic and may have any number of fields
 
 # 3. **File I/O**
 
+Reference: https://docs.microsoft.com/en-gb/dotnet/csharp/programming-guide/file-system/
+
 ## **Get File Path**
 
 - Ensure that the file is copied to output directory (VS studio file properties) first
