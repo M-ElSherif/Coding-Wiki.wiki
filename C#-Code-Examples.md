@@ -75,7 +75,7 @@ namespace PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Tests.Integra
 
 # 2. **Serialize and Deserialize**
 
-## ****JToken Deserialization***
+## **JToken Deserialization**
 
 [Serialization Error Handling](https://www.newtonsoft.com/json/help/html/SerializationErrorHandling.htm)
 
@@ -106,7 +106,53 @@ This is an example of converting a JObject into an Object, while handling except
     }
 ```
 
-## **Deserializing enum within class to string**
+## **JSON to Text File and Text File to JSON**
+
+- In an effort to be able to generate a "configuration" file for an application ie. a file that holds settings, and read a configuration file into a configuration object I implemented the following
+- Used this for a desktop application where the end user can select to read in config files or create a config file
+
+```C#
+    public class JsonConfigFileManager
+    {
+        public static void GenerateJsonFile(AppointmentGeneratorConfiguration config, FileStream fileStream)
+        {
+            if (config == null) throw new ArgumentNullException(nameof(config));
+            if (fileStream == null) throw new ArgumentNullException(nameof(fileStream));
+
+            var serializer = new JsonSerializer();
+            using (StreamWriter sw = new StreamWriter(fileStream))
+            using (JsonWriter writer = new JsonTextWriter(sw))
+            {
+                writer.Formatting = Formatting.Indented;
+                serializer.Serialize(writer, config);
+            }
+        }
+
+        public static AppointmentGeneratorConfiguration? ReadJsonFile(FileStream fileStream)
+        {
+            if (fileStream == null) throw new ArgumentNullException(nameof(fileStream));
+
+            var serializer = new JsonSerializer();
+            AppointmentGeneratorConfiguration? config = null;
+            using (StreamReader sr = new StreamReader(fileStream))
+            {
+                config =
+                    (AppointmentGeneratorConfiguration?)serializer.Deserialize(sr,
+                        typeof(AppointmentGeneratorConfiguration));
+            }
+
+            return config;
+        }
+    }
+
+
+    ## Example usage
+    FileStream fs = new FileStream(_testConfigFilePath, FileMode.Create);
+
+    JsonConfigFileManager.GenerateJsonFile(_testConfig, fs);
+```
+
+## **Deserializing enum property to string**
 
 Use the `StringEnumConverter` class [StringEnumConverter](https://www.newtonsoft.com/json/help/html/T_Newtonsoft_Json_Converters_StringEnumConverter.htm)
 
@@ -128,6 +174,7 @@ serializer.Converters.Add(new Newtonsoft.Json.Converters.StringEnumConverter());
 
 
 ## **JSON to CSV**
+
 [Source](https://stackoverflow.com/a/58035299)
 
 The JSON file containing an array is dynamic and may have any number of fields
@@ -152,6 +199,7 @@ The JSON file containing an array is dynamic and may have any number of fields
 ```
 
 ## **TestDataManager to dynamically deal with json test data**
+
 
 ```csharp
     internal class TestDataManager
