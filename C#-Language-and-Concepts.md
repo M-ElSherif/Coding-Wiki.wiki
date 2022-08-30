@@ -421,7 +421,7 @@ record Point
 ```
 
 
-## Generic Types
+## **Generic Types**
 
 [Generics MS Docs](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/generic-type-parameters)
 
@@ -437,7 +437,7 @@ Dictionary of any type, indexed on any type.
 using System;
 
 class Program {
-  class MyStack < T > where T: class {
+  class MyStack <T> where T: class {
     int stackTop = 0;
     T[] items = new T[100];
 
@@ -468,11 +468,11 @@ class Program {
 
 ```
 
-## Generic Methods
+## **Generic Methods**
 A generic method declares type parameters within the signature of a method. With generic methods, many fundamental algorithms can be implemented in a general-purpose way. Here is a generic method that swaps the contents of two variables of any type T:
 
 ```C#
-static void Swap < T > (ref T a, ref T b) {
+static void Swap<T> (ref T a, ref T b) {
   T temp = a;
   a = b;
   b = temp;
