@@ -75,7 +75,7 @@ namespace PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Tests.Integra
 
 # 2. **Serialize and Deserialize**
 
-## JToken Deserialization
+## **JToken Deserialization*
 
 [Serialization Error Handling](https://www.newtonsoft.com/json/help/html/SerializationErrorHandling.htm)
 
@@ -106,7 +106,46 @@ This is an example of converting a JObject into an Object, while handling except
     }
 ```
 
-## JSON to CSV
+## **JSON to Text File and Text File to JSON**
+
+In an effort to be able to generate a "configuration" file for an application ie. a file that holds settings, and read a configuration file into a configuration object I implemented the following
+
+```C#
+    public class JsonConfigFileManager
+    {
+        public static void GenerateJsonFile(AppointmentGeneratorConfiguration config, FileStream fileStream)
+        {
+            if (config == null) throw new ArgumentNullException(nameof(config));
+            if (fileStream == null) throw new ArgumentNullException(nameof(fileStream));
+
+            var serializer = new JsonSerializer();
+            using (StreamWriter sw = new StreamWriter(fileStream))
+            using (JsonWriter writer = new JsonTextWriter(sw))
+            {
+                writer.Formatting = Formatting.Indented;
+                serializer.Serialize(writer, config);
+            }
+        }
+
+        public static AppointmentGeneratorConfiguration? ReadJsonFile(FileStream fileStream)
+        {
+            if (fileStream == null) throw new ArgumentNullException(nameof(fileStream));
+
+            var serializer = new JsonSerializer();
+            AppointmentGeneratorConfiguration? config = null;
+            using (StreamReader sr = new StreamReader(fileStream))
+            {
+                config =
+                    (AppointmentGeneratorConfiguration?)serializer.Deserialize(sr,
+                        typeof(AppointmentGeneratorConfiguration));
+            }
+
+            return config;
+        }
+    }
+```
+
+## **JSON to CSV**
 [Source](https://stackoverflow.com/a/58035299)
 
 The JSON file containing an array is dynamic and may have any number of fields
