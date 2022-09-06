@@ -145,8 +145,7 @@ This is an example of converting a JObject into an Object, while handling except
         }
     }
 
-
-    ## Example usage
+    // Example usage
     FileStream fs = new FileStream(_testConfigFilePath, FileMode.Create);
 
     JsonConfigFileManager.GenerateJsonFile(_testConfig, fs);
