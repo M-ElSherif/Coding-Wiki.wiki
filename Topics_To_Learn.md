@@ -1,5 +1,6 @@
-## Topics to Learn
+# Topics to Learn
 
+- Using Notepad++ Plugins to decode ecw rest api input/output PE from Base64 to string
 - Onion architecture developing an application
     - Autofac IoC module that registers all dependencies and is loaded into a container
 - Powershell basics https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction?view=powershell-7.2
