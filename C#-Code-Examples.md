@@ -634,7 +634,7 @@ var list.AddRange(resource?.ReactionR4?.Select(r => r?.Description).Where(s => !
       Category = CategoryTypeName,
         Description = description
     }).ToList() ??
-  new List < Attribute > ());
+  new List<Attribute>());
 ```
 
 
