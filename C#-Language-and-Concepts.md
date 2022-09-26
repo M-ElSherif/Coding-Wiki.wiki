@@ -1779,13 +1779,13 @@ Predicate<int> dividesByThree = (i) => i % 3 == 0;
 
 ....
 
-## Language Reference
+## **Language Reference**
 
-### Activator
+### **Activator**
 
 https://docs.microsoft.com/en-us/dotnet/api/system.activator?view=net-6.0
 
-#### Activator.CreateInstance Method
+#### **Activator.CreateInstance Method**
 
 https://docs.microsoft.com/en-us/dotnet/api/system.activator.createinstance?view=net-6.0
 
@@ -1796,11 +1796,11 @@ object[] parameters = { _notificationManagerFacade.Object, _timeMock.Object, _da
 _handler = (T)Activator.CreateInstance(typeof(T), parameters);
 ```
 
-### lock statement
+### **lock statement**
 
 https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/statements/lock
 
-### Expression-bodied Members
+### **Expression-bodied Members**
 expression-bodied “fat-arrow” syntax for methods, read-only
 properties, operators, and indexers. C# 7 extends this to constructors, read/write
 properties, and finalizers:
@@ -1820,7 +1820,7 @@ public class Person {
 }
 ```
 
-### Type-testing operators and cast expression (C# reference)
+### **Type-testing operators and cast expression (C# reference)**
 
 [Type-testing operators and cast expression](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/type-testing-and-cast)
 
@@ -1853,9 +1853,9 @@ catch (Exception exception) {
 }
 ```
 
-# Data Structures
+# **Data Structures**
 
-## Use HashSet instead of List
+## **Use HashSet instead of List**
 
 Instead of:
 
@@ -1866,7 +1866,7 @@ var filterNames = documentFilterNames.Trim().Split(',').ToList();
 Do instead:
 
 ```C#
-`var filterNames = new HashSet<string>(documentFilterNames.Trim().Split(','));`
+var filterNames = new HashSet<string>(documentFilterNames.Trim().Split(','));
 ```
 
 `HashSet.Contains` will be O(1) complexity instead of O(n)
