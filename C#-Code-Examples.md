@@ -627,13 +627,14 @@ namespace ConsoleApp
 The following retrieves a list of descriptions from the reactions, and then creates a list of attribute objects based on each description object using the second `select` clause
 
 ```C#
-var list.AddRange(resource?.ReactionR4?.Select(r => r?.Description)
-  .Where(s => !string.IsNullOrEmpty(s)).Distinct().Select(description =>
+var list.AddRange(resource?.ReactionR4?.Select(r => r?.Description).Where(s => !string.IsNullOrEmpty(s))
+  .Distinct()
+  .Select(description =>
     new Attribute {
       Category = CategoryTypeName,
         Description = description
     }).ToList() ??
-  new List <Attribute>());
+  new List < Attribute > ());
 ```
 
 
