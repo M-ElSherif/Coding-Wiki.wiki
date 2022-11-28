@@ -70,7 +70,6 @@ namespace PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Tests.Integra
     }
 
 }
-
 ```
 
 # 2. **Serialize and Deserialize**

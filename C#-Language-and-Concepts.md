@@ -67,17 +67,55 @@ No arguments. If you send no arguments, the length of the params list is zero.
 ---
 # Testing
 
-## Unit Testing
+## **Unit Testing**
 .....
 
-[.NET API Unit Testing Namespace](https://docs.microsoft.com/en-us/dotnet/api/microsoft.visualstudio.testtools.unittesting?view=visualstudiosdk-2022)
-### NUnit Framework
+The [.NET API Unit Testing Namespace](https://docs.microsoft.com/en-us/dotnet/api/microsoft.visualstudio.testtools.unittesting?view=visualstudiosdk-2022) which is a reference for Classes, Enums and Interfaces for testing.
+### **NUnit Framework**
 
 - [TestCaseSource](https://docs.nunit.org/articles/nunit/writing-tests/attributes/testcasesource.html) for dealing with multiple test data objects
 
-## Moq
+## **Moq**
 
-### Callbacks
+[Moq Documentation](https://github.com/Moq/moq4/wiki/Quickstart)
+
+### Matching Arguments
+
+```C#
+// any value
+mock.Setup(foo => foo.DoSomething(It.IsAny<string>())).Returns(true);
+
+
+// any value passed in a `ref` parameter (requires Moq 4.8 or later):
+mock.Setup(foo => foo.Submit(ref It.Ref<Bar>.IsAny)).Returns(true);
+
+
+// matching Func<int>, lazy evaluated
+mock.Setup(foo => foo.Add(It.Is<int>(i => i % 2 == 0))).Returns(true); 
+
+
+// matching ranges
+mock.Setup(foo => foo.Add(It.IsInRange<int>(0, 10, Range.Inclusive))).Returns(true); 
+
+
+// matching regex
+mock.Setup(x => x.DoSomethingStringy(It.IsRegex("[a-d]+", RegexOptions.IgnoreCase))).Returns("foo");
+```
+
+### **SetupSequence**
+Setting up a member to return different values / throw exceptions on sequential calls:
+
+```C#
+var mock = new Mock<IFoo>();
+mock.SetupSequence(f => f.GetCount())
+    .Returns(3)  // will be returned on 1st invocation
+    .Returns(2)  // will be returned on 2nd invocation
+    .Returns(1)  // will be returned on 3rd invocation
+    .Returns(0)  // will be returned on 4th invocation
+    .Throws(new InvalidOperationException());  // will be thrown on 5th invocation
+```
+
+### **Callbacks**
 [Using Callbacks with Moq](http://www.blackwasp.co.uk/MoqCallbacks.aspx)
 
 https://makolyte.com/moq-how-to-use-callback-to-capture-parameters-passed-to-mocked-methods/
@@ -292,25 +330,10 @@ private void Search_Click(object sender, RoutedEventArgs e)
 }
 ```
 
-### Nested Asynchronous Operations
+### **Nested Asynchronous Operations**
+...
 
 
-___
-### Anonymous Types
-
-- An anonymous type is a simple class created by the compiler on the fly to store a set
-  of values
-
-```C#
-var dude = new { Name = "Bob", Age = 23 };
-```
-
-- A method cannot (usefully) return an anonymously typed object, because it is illegal
-  to write a method whose return type is var. Insted use `object` or `dynamic`
-
-```C#
-dynamic Foo() => new { Name = "Bob", Age = 30 };
-```
 
 
 
@@ -416,7 +439,23 @@ Console.WriteLine($"Limits of [{string.Join(" ", ys)}] are {minimum} and {maximu
 }
 ```
 
-## Structures
+### **Anonymous Types**
+
+- An anonymous type is a simple class created by the compiler on the fly to store a set
+  of values
+
+```C#
+var dude = new { Name = "Bob", Age = 23 };
+```
+
+- A method cannot (usefully) return an anonymously typed object, because it is illegal
+  to write a method whose return type is var. Insted use `object` or `dynamic`
+
+```C#
+dynamic Foo() => new { Name = "Bob", Age = 30 };
+```
+
+## **Structures**
 
 Structures can contain methods, data values, properties and can have constructors. When comparing a structure with a class (which can also contain methods, data values, properties, and constructors) there are some differences between the classes and structures:
 
@@ -1836,11 +1875,13 @@ Predicate<int> dividesByThree = (i) => i % 3 == 0;
 
 ### **Activator**
 
-https://docs.microsoft.com/en-us/dotnet/api/system.activator?view=net-6.0
+[Activator](https://docs.microsoft.com/en-us/dotnet/api/system.activator?view=net-6.0)
 
 #### **Activator.CreateInstance Method**
 
-https://docs.microsoft.com/en-us/dotnet/api/system.activator.createinstance?view=net-6.0
+[Activator.CreateInstance](https://docs.microsoft.com/en-us/dotnet/api/system.activator.createinstance?view=net-6.0)
+
+Example:
 
 ```C#
 private LkErrorHandler _handler;
@@ -1854,9 +1895,14 @@ _handler = (T)Activator.CreateInstance(typeof(T), parameters);
 https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/statements/lock
 
 ### **Expression-bodied Members**
+
+[Expression-bodied members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/statements-expressions-operators/expression-bodied-members)
+
 expression-bodied “fat-arrow” syntax for methods, read-only
 properties, operators, and indexers. C# 7 extends this to constructors, read/write
-properties, and finalizers:
+properties, and finalizers.
+
+Example:
 
 ```C#
 public class Person {

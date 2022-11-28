@@ -170,6 +170,12 @@ $HashArguments = @{
 Copy-Item @HashArguments
 ```
 
+# Create a cd alias in powershell
+
+```powershell
+function cdt { set-location "F:\a" }
+```
+
 # TODO
 
 - Work through learning powershell https://docs.microsoft.com/en-us/powershell/scripting/learn/ps101/00-introduction?view=powershell-7.2
