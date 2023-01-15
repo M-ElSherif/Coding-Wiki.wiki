@@ -15,7 +15,7 @@ https://dev.to/developertharun/easy-way-to-ssh-into-virtualbox-machine-any-os-ju
 
 2) Setup your VirtualBox newtwork adapter to have an access port that can be linked into
 
-   image.png
+   <img width="648" alt="image" src="https://user-images.githubusercontent.com/48065693/212545266-0f9a494a-4410-4a53-8d27-cb19f336c416.png">
 
 2) On windows, using powershell or cmd, ssh into linux terminal
     ```powershell
