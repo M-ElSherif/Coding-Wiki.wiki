@@ -112,9 +112,15 @@ Attach to running docker container
 docker attach fe12
 ```
 
+## **Docker Port Mapping**
+
+To access the container's running service (say a web application), you have to map a an external port which the docker host will listen to and map that external port to the internal port of the running service (running image)
 
 
-
+```docker
+# docker run -p {external port}:{internal port} {image name OR id}
+docker run -p 50:8080 jenkins/jenkins
+``` 
 
 
 ## Build image locally
