@@ -1,6 +1,6 @@
 # MSBuild
 
-[MSBuild](https://docs.microsoft.com/en-us/visualstudio/msbuild/msbuild?view=vs-2022)
+[MSBuild Explained](https://docs.microsoft.com/en-us/visualstudio/msbuild/msbuild?view=vs-2022)
 
 [msbuildtasks](https://github.com/loresoft/msbuildtasks#getting-started)
 
@@ -55,13 +55,13 @@ Use `ConfigurationManager` class to get config file data
 sAttr = ConfigurationManager.AppSettings.Get("Key0");
 ```
 
-## .NET Core
+## **.NET Core**
 
 `System.Configuration.ConfigurationManager` not readily available. Must get Nuget package for this extension.
 
 https://www.nuget.org/packages/System.Configuration.ConfigurationManager/
 
-### Troubleshooting
+### **Troubleshooting**
 
 For test projects, you will run into an issue where the `App.config` file is not identified. The following helps correct the name of the config file to work within the test project.
 
@@ -78,11 +78,13 @@ After adding the manual `App.config` file to the project, add the following buil
 </Target>
 ```
 
-## Adding App Version to User-Agent Request Header
+## **Adding App Version to User-Agent Request Header**
 
 The goal is to add the application's version, which in this case is the Bamboo build number, and set it to the `User-agent` request header for outgoing HTTP calls. 
 
-# Publishing Application Locally
+...
+
+# **Publishing Application Locally**
 
 ## Visual Studio
 

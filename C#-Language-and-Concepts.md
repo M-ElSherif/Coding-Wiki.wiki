@@ -26,6 +26,18 @@ clear what’s going on.
 
 ### [keyword: when](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/when)
 
+The when keyword can be used in a catch statement to specify a condition that must be true for the handler for a specific exception to execute. Its syntax is:
+
+```C#
+catch (ExceptionType [e]) when (expr)
+```
+
+Example:
+```C#
+...
+catch (HttpRequestException e) when (e.Message.Contains("301"))
+```
+
 ### [keyword: params](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/params)
 
 The params modifier, if applied to the last parameter of a method, allows the
@@ -52,22 +64,63 @@ A comma-separated list of arguments of the type of the array elements.
 An array of arguments of the specified type.
 No arguments. If you send no arguments, the length of the params list is zero.
 
+---
 # Testing
 
-## Unit Testing
+## **Unit Testing**
 .....
 
-[.NET API Unit Testing Namespace](https://docs.microsoft.com/en-us/dotnet/api/microsoft.visualstudio.testtools.unittesting?view=visualstudiosdk-2022)
-### NUnit Framework
+The [.NET API Unit Testing Namespace](https://docs.microsoft.com/en-us/dotnet/api/microsoft.visualstudio.testtools.unittesting?view=visualstudiosdk-2022) which is a reference for Classes, Enums and Interfaces for testing.
+### **NUnit Framework**
 
 - [TestCaseSource](https://docs.nunit.org/articles/nunit/writing-tests/attributes/testcasesource.html) for dealing with multiple test data objects
 
-## Moq
+## **Moq**
 
-### Callbacks
+[Moq Documentation](https://github.com/Moq/moq4/wiki/Quickstart)
+
+### Matching Arguments
+
+```C#
+// any value
+mock.Setup(foo => foo.DoSomething(It.IsAny<string>())).Returns(true);
+
+
+// any value passed in a `ref` parameter (requires Moq 4.8 or later):
+mock.Setup(foo => foo.Submit(ref It.Ref<Bar>.IsAny)).Returns(true);
+
+
+// matching Func<int>, lazy evaluated
+mock.Setup(foo => foo.Add(It.Is<int>(i => i % 2 == 0))).Returns(true); 
+
+
+// matching ranges
+mock.Setup(foo => foo.Add(It.IsInRange<int>(0, 10, Range.Inclusive))).Returns(true); 
+
+
+// matching regex
+mock.Setup(x => x.DoSomethingStringy(It.IsRegex("[a-d]+", RegexOptions.IgnoreCase))).Returns("foo");
+```
+
+### **SetupSequence**
+Setting up a member to return different values / throw exceptions on sequential calls:
+
+```C#
+var mock = new Mock<IFoo>();
+mock.SetupSequence(f => f.GetCount())
+    .Returns(3)  // will be returned on 1st invocation
+    .Returns(2)  // will be returned on 2nd invocation
+    .Returns(1)  // will be returned on 3rd invocation
+    .Returns(0)  // will be returned on 4th invocation
+    .Throws(new InvalidOperationException());  // will be thrown on 5th invocation
+```
+
+### **Callbacks**
 [Using Callbacks with Moq](http://www.blackwasp.co.uk/MoqCallbacks.aspx)
 
 https://makolyte.com/moq-how-to-use-callback-to-capture-parameters-passed-to-mocked-methods/
+
+---
 
 # Parallel & Asynchronous Programming
 
@@ -277,25 +330,10 @@ private void Search_Click(object sender, RoutedEventArgs e)
 }
 ```
 
-### Nested Asynchronous Operations
+### **Nested Asynchronous Operations**
+...
 
 
-___
-### Anonymous Types
-
-- An anonymous type is a simple class created by the compiler on the fly to store a set
-  of values
-
-```C#
-var dude = new { Name = "Bob", Age = 23 };
-```
-
-- A method cannot (usefully) return an anonymously typed object, because it is illegal
-  to write a method whose return type is var. Insted use `object` or `dynamic`
-
-```C#
-dynamic Foo() => new { Name = "Bob", Age = 30 };
-```
 
 
 
@@ -360,7 +398,64 @@ yClass: 100
 
 ## **Value Types**
 
-## Structures
+## [Tuple types](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/value-tuples)
+
+The tuples feature provides concise syntax to group multiple data elements in a lightweight data structure. The following example shows how you can declare a tuple variable, initialize it, and access its data members:
+
+```C#
+var xs = new[] { 4, 7, 9 };
+var limits = FindMinMax(xs);
+Console.WriteLine($"Limits of [{string.Join(" ", xs)}] are {limits.min} and {limits.max}");
+// Output:
+// Limits of [4 7 9] are 4 and 9
+
+var ys = new[] { -9, 0, 67, 100 };
+var (minimum, maximum) = FindMinMax(ys);
+Console.WriteLine($"Limits of [{string.Join(" ", ys)}] are {minimum} and {maximum}");
+// Output:
+// Limits of [-9 0 67 100] are -9 and 100
+
+(int min, int max) FindMinMax(int[] input)
+{
+    if (input is null || input.Length == 0)
+    {
+        throw new ArgumentException("Cannot find minimum and maximum of a null or empty array.");
+    }
+
+    var min = int.MaxValue;
+    var max = int.MinValue;
+    foreach (var i in input)
+    {
+        if (i < min)
+        {
+            min = i;
+        }
+        if (i > max)
+        {
+            max = i;
+        }
+    }
+    return (min, max);
+}
+```
+
+### **Anonymous Types**
+
+- An anonymous type is a simple class created by the compiler on the fly to store a set
+  of values
+
+```C#
+var dude = new { Name = "Bob", Age = 23 };
+```
+
+- A method cannot (usefully) return an anonymously typed object, because it is illegal
+  to write a method whose return type is var. Insted use `object` or `dynamic`
+
+```C#
+dynamic Foo() => new { Name = "Bob", Age = 30 };
+```
+
+## **Structures**
 
 Structures can contain methods, data values, properties and can have constructors. When comparing a structure with a class (which can also contain methods, data values, properties, and constructors) there are some differences between the classes and structures:
 
@@ -749,7 +844,7 @@ namespace LISTING_2_16_Indexed_properties
 }
 ```
 
-## Overloading and Overriding
+## **Overloading and Overriding**
 
 ## Overloading
 
@@ -1304,8 +1399,7 @@ public class BabyAccount: BankAccount, IAccount
 public interface IComparable {
   //
   // Summary:
-  // Compares the current instance with another object of the same type and
-  returns
+  // Compares the current instance with another object of the same type and returns
   // an integer that indicates whether the current instance precedes, follows, or
   // occurs in the same position in the sort order as the other object.
   //
@@ -1315,11 +1409,9 @@ public interface IComparable {
   //
   // Returns:
   // A value that indicates the relative order of the objects being compared. The
-  // return value has these meanings: Value Meaning Less than zero This instance
-  precedes
+  // return value has these meanings: Value Meaning Less than zero This instance precedes
   // obj in the sort order. Zero This instance occurs in the same position in the
-  // sort order as obj. Greater than zero This instance follows obj in the sort
-  order.
+  // sort order as obj. Greater than zero This instance follows obj in the sort order.
   //
   // Exceptions:
   // T:System.ArgumentException:
@@ -1328,7 +1420,7 @@ public interface IComparable {
 }
 ```
 
-Example
+Example:
 
 ```C#
     public interface IAccount
@@ -1779,15 +1871,17 @@ Predicate<int> dividesByThree = (i) => i % 3 == 0;
 
 ....
 
-## Language Reference
+## **Language Reference**
 
-### Activator
+### **Activator**
 
-https://docs.microsoft.com/en-us/dotnet/api/system.activator?view=net-6.0
+[Activator](https://docs.microsoft.com/en-us/dotnet/api/system.activator?view=net-6.0)
 
-#### Activator.CreateInstance Method
+#### **Activator.CreateInstance Method**
 
-https://docs.microsoft.com/en-us/dotnet/api/system.activator.createinstance?view=net-6.0
+[Activator.CreateInstance](https://docs.microsoft.com/en-us/dotnet/api/system.activator.createinstance?view=net-6.0)
+
+Example:
 
 ```C#
 private LkErrorHandler _handler;
@@ -1796,14 +1890,19 @@ object[] parameters = { _notificationManagerFacade.Object, _timeMock.Object, _da
 _handler = (T)Activator.CreateInstance(typeof(T), parameters);
 ```
 
-### lock statement
+### **lock statement**
 
 https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/statements/lock
 
-### Expression-bodied Members
+### **Expression-bodied Members**
+
+[Expression-bodied members](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/statements-expressions-operators/expression-bodied-members)
+
 expression-bodied “fat-arrow” syntax for methods, read-only
 properties, operators, and indexers. C# 7 extends this to constructors, read/write
-properties, and finalizers:
+properties, and finalizers.
+
+Example:
 
 ```C#
 public class Person {
@@ -1820,7 +1919,7 @@ public class Person {
 }
 ```
 
-### Type-testing operators and cast expression (C# reference)
+### **Type-testing operators and cast expression (C# reference)**
 
 [Type-testing operators and cast expression](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/operators/type-testing-and-cast)
 
@@ -1853,9 +1952,51 @@ catch (Exception exception) {
 }
 ```
 
-# Data Structures
+# **Data Structures**
 
-## Use HashSet instead of List
+## **List**
+
+### [List.Sort(Comparison<T>)](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1.sort?view=net-7.0)
+
+Sorts the elements in the entire List<T> using the specified `Comparison<T>`.
+
+```C#
+public class Example
+{
+    public static void Main()
+    {
+        // Create a list of parts.
+        List<Part> parts = new List<Part>();
+
+        parts.Sort();
+
+        Console.WriteLine("\nAfter sort by part number:");
+        foreach (Part aPart in parts)
+        {
+            Console.WriteLine(aPart);
+        }
+
+        // This shows calling the Sort(Comparison(T) overload using
+        // an anonymous method for the Comparison delegate.
+        // This method treats null as the lesser of two values.
+        parts.Sort(delegate(Part x, Part y)
+        {
+            if (x.PartName == null && y.PartName == null) return 0;
+            else if (x.PartName == null) return -1;
+            else if (y.PartName == null) return 1;
+            else return x.PartName.CompareTo(y.PartName);
+        });
+
+        Console.WriteLine("\nAfter sort by name:");
+        foreach (Part aPart in parts)
+        {
+            Console.WriteLine(aPart);
+        }
+    }
+}
+```
+
+## **Use HashSet instead of List**
 
 Instead of:
 
@@ -1866,10 +2007,12 @@ var filterNames = documentFilterNames.Trim().Split(',').ToList();
 Do instead:
 
 ```C#
-`var filterNames = new HashSet<string>(documentFilterNames.Trim().Split(','));`
+var filterNames = new HashSet<string>(documentFilterNames.Trim().Split(','));
 ```
 
 `HashSet.Contains` will be O(1) complexity instead of O(n)
 
+# TODO
+...........
 
 

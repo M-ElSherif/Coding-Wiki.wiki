@@ -70,7 +70,6 @@ namespace PlaceHolder.Integration.Client.Extensions.eClinicalWorks.Tests.Integra
     }
 
 }
-
 ```
 
 # 2. **Serialize and Deserialize**
@@ -198,7 +197,6 @@ The JSON file containing an array is dynamic and may have any number of fields
 ```
 
 ## **TestDataManager to dynamically deal with json test data**
-
 
 ```csharp
     internal class TestDataManager
@@ -586,6 +584,83 @@ The JSON file containing an array is dynamic and may have any number of fields
     }
 ```
 
+## **XML Deserialization**
+
+Either decorate your root entity with the XmlRoot attribute which will be used at compile time, or decorate the class itself.
+
+```C#
+[Serializable, XmlRoot(Namespace = "www.contoso.com", ElementName = "MyGroupName", DataType = "string", IsNullable=true)]
+```
+
+Or specify the root attribute when de serializing at runtime.
+
+```C#
+XmlRootAttribute xRoot = new XmlRootAttribute();
+xRoot.ElementName = "user";
+// xRoot.Namespace = "http://www.cpandl.com";
+xRoot.IsNullable = true;
+
+XmlSerializer xs = new XmlSerializer(typeof(User),xRoot);
+```
+
+Example:
+```C#
+public static T ReadXml<T>(
+    string xmlFile,
+    string rootElementName,
+    Func<string, string> prepareData = null)
+{
+    if (string.IsNullOrWhiteSpace(xmlFile))
+    {
+        throw new ArgumentNullException(nameof(xmlFile));
+    }
+
+    string filePath = TestFilePath.GetAbsolutePath(xmlFile);
+    string xml = File.ReadAllText(filePath);
+
+    if (prepareData != null)
+    {
+        xml = prepareData(xml);
+        File.WriteAllText(filePath, xml);
+    }
+
+    var xRoot = new XmlRootAttribute();
+    xRoot.ElementName = rootElementName;
+    var reader = new XmlSerializer(typeof(T), xRoot);
+    var streamReader = new StreamReader(filePath);
+
+    using (streamReader)
+    {
+        var data = (T)reader.Deserialize(streamReader);
+        return data;
+    }
+}
+```
+
+## **[XDocument](https://learn.microsoft.com/en-us/dotnet/api/system.xml.linq.xdocument?view=net-6.0)**
+
+Represents an XML document.
+
+Example:
+
+```C#
+private static IEnumerable<string> GetConfigsObjectFactoryNames(
+    string fileName,
+    string elementName = "dataSource",
+    string attributeName = "objectFactoryName"
+)
+{
+    string installsCapabilitiesFilePath = BuildPath.Configs(fileName);
+    var installsCapabilities = XDocument.Load(installsCapabilitiesFilePath);
+
+    IEnumerable<XElement> elements = installsCapabilities.Descendants(elementName);
+
+    return elements.Attributes(attributeName).Select(a => a.Value);
+}
+```
+
+
+
 # 3. **File I/O**
 
 Reference: https://docs.microsoft.com/en-gb/dotnet/csharp/programming-guide/file-system/
@@ -627,14 +702,35 @@ namespace ConsoleApp
 The following retrieves a list of descriptions from the reactions, and then creates a list of attribute objects based on each description object using the second `select` clause
 
 ```C#
-var list.AddRange(resource?.ReactionR4?.Select(r => r?.Description)
-  .Where(s => !string.IsNullOrEmpty(s)).Distinct().Select(description =>
+var list.AddRange(resource?.ReactionR4?.Select(r => r?.Description).Where(s => !string.IsNullOrEmpty(s))
+  .Distinct()
+  .Select(description =>
     new Attribute {
       Category = CategoryTypeName,
         Description = description
     }).ToList() ??
-  new List <Attribute>());
+  new List<Attribute>());
 ```
+
+## Using [Select.Many()](https://learn.microsoft.com/en-us/dotnet/api/system.linq.enumerable.selectmany?view=net-7.0)
+
+```C#
+//set up some data for our example
+var tuple1 = new { Name = "Tuple1", Values = new int [] { 1, 2, 3 } };
+var tuple2 = new { Name = "Tuple2", Values = new int [] { 4, 5, 6 } };
+var tuple3 = new { Name = "Tuple3", Values = new int [] { 7, 8, 9 } };
+
+//put the tuples into a collection
+var tuples = new [] { tuple1, tuple2, tuple3 };
+
+//"tupleValues" is an IEnumerable<IEnumerable<int>> that contains { { 1, 2, 3 }, { 4, 5, 6 }, { 7, 8, 9 } }
+var tupleValues = tuples.Select(t => t.Values);
+
+//"tupleSelectManyValues" is an IEnumerable<int> that contains { 1, 2, 3, 4, 5, 6, 7, 8, 9 }
+var tupleSelectManyValues = tuples.SelectMany(t => t.Values)
+```
+
+
 
 
 # TODO

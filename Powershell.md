@@ -155,6 +155,26 @@ else {
     }
 }
 ```
+# Splatting 
+
+[Splatting](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_splatting?view=powershell-7.2_)
+
+Describes how to use splatting to pass parameters to commands in Powershell
+
+```powershell
+$HashArguments = @{
+  Path = "test.txt"
+  Destination = "test2.txt"
+  WhatIf = $true
+}
+Copy-Item @HashArguments
+```
+
+# Create a cd alias in powershell
+
+```powershell
+function cdt { set-location "F:\a" }
+```
 
 # TODO
 
