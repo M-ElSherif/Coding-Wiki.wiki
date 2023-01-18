@@ -36,17 +36,18 @@ ip a
 
 1) Bridged adapter in VirtualBox settings
 
-<img width="623" alt="image" src="https://user-images.githubusercontent.com/48065693/212571993-5343f6bb-a460-42b3-a461-e7c2d86b8b2c.png">
+    <img width="623" alt="image" src="https://user-images.githubusercontent.com/48065693/212571993-5343f6bb-a460-42b3-a461-e7c2d86b8b2c.png">
+    
 
 2) Use the following command to determine which adapter is the bridged adapter, and use the IP address to connect to desired mapped ports
 
     ```bash
     iconfig
     ```
-<img width="732" alt="image" src="https://user-images.githubusercontent.com/48065693/212572049-1e815f9c-1fa6-4916-b4c0-1130cc5abebe.png">
+    <img width="732" alt="image" src="https://user-images.githubusercontent.com/48065693/212572049-1e815f9c-1fa6-4916-b4c0-1130cc5abebe.png">
 
 3) If you ran jenkins image in a docker container for example mapped to web port 8080, the address would be:
-```
-http://10.0.0.81:8080/
-```
+    ```
+    http://10.0.0.81:8080/
+    ```
 
