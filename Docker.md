@@ -248,5 +248,14 @@ To override the `ENTRYPOINT` using `--entrypoint` to execute something else
 docker run --entrypoint sleep2.0 ubuntu-sleeper 10
 ```
 
+# **Docker Compose**
+
+**REFERENCES:**
+
+[docker compose CLI Reference](https://docs.docker.com/engine/reference/commandline/compose/)  
+[docker compose](https://docs.docker.com/compose/)
+
+
+
 
 
