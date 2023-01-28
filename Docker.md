@@ -254,8 +254,61 @@ docker run --entrypoint sleep2.0 ubuntu-sleeper 10
 
 [docker compose CLI Reference](https://docs.docker.com/engine/reference/commandline/compose/)  
 [docker compose](https://docs.docker.com/compose/)
+[docker compose 3 specification](https://docs.docker.com/compose/compose-file/compose-file-v3/)
+
+Simple dockker compose YAML file:
+
+```yaml
+version: "3"
+services:
+  redis:
+    image: redis
+  db:
+    image: postgres:9.4
+    environment:
+	  POSTGRES_USER postgres
+      POSTGRES_PASSWORD: postgres
+  vote:
+    image: voting-app
+    ports:
+      - 5000:80
+
+  worker:
+    image: worker-app
+    
+  result:
+    image: result-app
+    ports:
+      - 5001:80
+```
+
+To create and start containers using the docker compose yaml file within the directory the command is executed in:
+
+```docker
+docker compose up
+```
+
+[CLI REFERENCE: docker compose up](https://docs.docker.com/engine/reference/commandline/compose_up/)  
 
 
+# **Docker Engine**
 
+[Docker Engine](https://docs.docker.com/engine/)  
 
+[Docker Engine API Reference](https://docs.docker.com/engine/api/)
+
+[Docker Engine Control Groups](https://docs.docker.com/engine/)
+
+# **Docker Storage**
+
+You can volume mount (mount storage on docker host volumes folder) or bind mount (mount storage to specified directory on docker host)
+
+```docker
+# If it's type "bind" you have to create directory on host first
+docker run \ --mount type=bind,source=/data/mysql,target=/var/lib/mysql mysql
+
+# If it's type "volume", docker storage driver create volume automatically
+docker run \ --mount type=volume,source=new-vol,target=/var/lib/mysql mysql
+
+```
 
