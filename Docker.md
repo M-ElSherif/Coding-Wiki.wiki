@@ -1,15 +1,261 @@
-## Build image locally
+# **Docker References**
+
+[Docker Documentation](https://docs.docker.com/)
+[Docker CLI CheatSheet](https://docs.docker.com/get-started/docker_cheatsheet.pdf)
+[Dockerfiles Best Practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
+
+# **Docker Essential Commands**
+
+Determine docker version
+```docker
+docker version
+```
+
+Run a container using an image (attached mode)
+```Docker
+docker run centos
+```
+
+Run container in background (deteched mode), returning prompt control instead of docker container's stdout
+```docker
+docker run -d centos sleep 20
+```
+
+Pull an image from the docker library repository
+
+```Docker
+docker pull centos
+```
+
+Note: Docker is used to run services and applications. Running an OS is will immediately shutdown since the OS image is just a base image which is used as a base OS for web applications, services, servers etc. that depend on the OS
+
+You need to execute a service or application on the base image OS to keep it alive.
+
+The following will prompt into the centos OS stdin terminal (`-it`) and execute bash, returning the bash prompt since it is running in the foreground
+
+```docker
+docker run -it centos bash
+```
+
+Run in background, returning prompt control instead of docker container's stdout
+```docker
+docker run -d centos sleep 20
+```
+
+If you wish to execute commands in the container hosting the image:
+```docker
+# docker exec {container name OR id} {command name}
+docker exec e7a cat /etc/*release*
+```
+
+Pull an image from your own repo
+
+```docker
+docker pull username/image-name
+```
+
+Show all running containers
+
+```docker
+docker ps
+```
+
+Show all containers, including ones that exited
+```docker
+docker ps -a
+```
+
+Stop running container
+```docker
+docker stop {container name OR container id}
+```
+
+Remove docker container
+```docker
+docker rm {container name OR container id}
+```
+
+Can remove multiple containers in one command
+```docker
+docker rm 345 e0a 773
+```
+
+List images that are currently pulled
+```docker
+docker images
+```
+
+Remove images
+
+**NOTE:** images that have dependent containers cannot be removed without removing dependent containers first
+```docker
+# docker rmi {image repo name OR image id}
+docker rmi busybox
+```
+
+Inspect a container or image
+```docker
+docker inpsect {container OR image}
+```
+
+Determine which base OS the container image is using
+
+```docker
+docker run python:3.6 cat /etc/*release*
+```
+
+# **Docker Run Advanced Commands**
+
+Append command to docker run
+```docker
+docker run ubuntu cat /etc/*release*
+```
+
+Run a specific version of an image's version using the `[:TAG]`
+```docker
+# docker tag SOURCE_IMAGE[:TAG] TARGET_IMAGE[:TAG]
+docker run ubuntu:17.10
+```
+
+Run container in detached mode to run it in background and return to docker prompt
+```docker
+docker run -d ubuntu sleep 1500
+```
+
+Attach to running docker container
+```docker
+# docker attach {image name OR id}
+docker attach fe12
+```
+
+## **Docker Port Mapping**
+
+To access the container's running service (say a web application), you have to map a an external port which the docker host will listen to and map that external port to the internal port of the running service (running image)
+
+
+```docker
+# docker run -p {external port}:{internal port} {image name OR id}
+docker run -p 50:8080 jenkins/jenkins
+``` 
+
+## **Mapping Volume Container to Persist Data**
+
+[Container Volumes](https://docs.docker.com/get-started/05_persisting_data/#container-volumes)
+
+To persist data between containers you can use a volume container to map the container's data into a folder on the docker host
+
+```docker
+docker run -p 8080:8080 -v /root/my-jenkins-data:/var/jenkins_home -u root jenkins
+```
+
+# **Docker Images**
+
+[Dockerfile Reference](https://docs.docker.com/engine/reference/builder/)
+
+The following example explores using a docker file to build an image that will contain a Python Flask web application, with a base OS of Ubuntu
+
+```Dockerfile
+FROM ubuntu
+
+RUN apt-get update
+RUN apt-get install -y python
+RUN apt-get install -y python-pip
+RUN pip install flask
+
+COPY app.py /opt/app.py
+
+ENTRYPOINT FLASK_APP=/opt/app.py flask run --host=0.0.0.0
+```
+
+Next we build the docker image using the `dockerfile`
+
+```docker
+docker build {path of image} -t {docker account name/app name}
+```
+
+You can push the image to your repo hub
+
+```docker
+docker push moe/my-simple-webapp
+```
+
+## **Build image locally**
 
 [docker build command](https://docs.docker.com/engine/reference/commandline/build/)
 
 ```powershell
-
 docker build -f .\DeploymentTool\Dockerfile -t deptool1 .
 ```
-## Deploy Image into Container
+## **Deploy Image into Container**
 
 [docker create container and run image](https://docs.docker.com/language/nodejs/run-containers/)
 
 ```powershell
 docker run -d -p 49152:80 deptool1
 ```
+
+## **Environment Variables**
+
+```docker
+--env , -e		# Set environment variables
+--env-file		# Read in a file of environment variables
+```
+
+Example of passing in a variable on docker run
+```docker
+docker run -e APP_COLOR=blue simple-webapp-color
+```
+
+## **Commands vs Entrypoint**
+
+[Dockerfile CMD](https://docs.docker.com/engine/reference/builder/#cmd)  
+
+[Dockerfile ENTRYPOINT](https://docs.docker.com/engine/reference/builder/#entrypoint)
+
+`CMD` provides the image service that is run upon starting a container. 
+
+Preferred form for the `CMD` is the json format:
+
+```dockerfile
+# CMD ["param1", "param2"]
+CMD ["sleep", "5"]
+```
+
+`ENTRYPOINT` allows you to configure a container that will run as an executable. 
+
+Preferred form is *exec* form:
+
+```dockerfile
+#ENTRYPOINT ["executable", "param1", "param2"]
+ENTRYPOINT ["sleep", "2",]
+```
+
+Cmd line arguments to `docker run <image>` will be appended after all entrypoint elements in *exec* form `ENTRYPOINT`.
+
+*exec* form will override all default `CMD` elements provided in a dockerfile.
+
+```dockerfile
+FROM ubuntu
+
+ENTRYPOINT ["sleep"]
+
+CMD ["5"]
+```
+
+To override the `ENTRYPOINT` using `--entrypoint` to execute something else
+
+```docker
+docker run --entrypoint sleep2.0 ubuntu-sleeper 10
+```
+
+# **Docker Compose**
+
+**REFERENCES:**
+
+[docker compose CLI Reference](https://docs.docker.com/engine/reference/commandline/compose/)  
+[docker compose](https://docs.docker.com/compose/)
+
+
+
+
+
