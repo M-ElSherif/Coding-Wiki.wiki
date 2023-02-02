@@ -378,4 +378,6 @@ docker network create \
 
 ## **Docker Registry**
 
+<img width="439" alt="image" src="https://user-images.githubusercontent.com/48065693/216210483-478bbd48-6581-4d4f-8a69-694847625168.png">
+
 
