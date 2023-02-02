@@ -317,6 +317,7 @@ docker run \ --mount type=volume,source=new-vol,target=/var/lib/mysql mysql
 [Docker Networking Overview](https://docs.docker.com/network/)
 
 There are 3 main types: *host*, *none* and *bridge*
+<img width="620" alt="image" src="https://user-images.githubusercontent.com/48065693/216209977-ddbbbd7a-043e-4128-bee7-17f29610b538.png">
 
 To run a container attached to a specific network type
 
