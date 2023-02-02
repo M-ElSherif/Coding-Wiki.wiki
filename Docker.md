@@ -266,7 +266,7 @@ services:
   db:
     image: postgres:9.4
     environment:
-	  POSTGRES_USER postgres
+	  POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
   vote:
     image: voting-app
@@ -310,5 +310,66 @@ docker run \ --mount type=bind,source=/data/mysql,target=/var/lib/mysql mysql
 # If it's type "volume", docker storage driver create volume automatically
 docker run \ --mount type=volume,source=new-vol,target=/var/lib/mysql mysql
 
+```
+
+# **Docker Networking**
+
+[Docker Networking Overview](https://docs.docker.com/network/)
+
+There are 3 main types: *host*, *none* and *bridge*
+
+To run a container attached to a specific network type
+
+```docker
+# docker run --network={host OR bridge OR none} {image-name or id}
+docker run --network=none --name=alpine-1 alpine
+```
+
+You can use the `--network` parameter to attach to a created network
+
+```docker
+# Deploy a mysql database using the mysql:5.6 image and name it mysql-db. Attach it to the newly created network wp-mysql-network. Set the database password to use db_pass123. The environment variable to set is MYSQL_ROOT_PASSWORD.
+
+docker run -d --env MYSQL_ROOT_PASSWORD=db_pass123 --network=wp-mysql-network  --name=mysql-db mysql:5.6
+
+# Deploy a web application named webapp using the kodekloud/simple-webapp-mysql image. Expose the port to 38080 on the host. The application makes use of two environment variable:
+# 1: DB_Host with the value mysql-db.
+# 2: DB_Password with the value db_pass123.
+# Make sure to attach it to the newly created network called wp-mysql-network.
+
+docker run -d --name=webapp -p 38080:8080 --env DB_Host=mysql-db --env DB_Password=db_pass123 --network=wp-mysql-network kodekloud/simple-webapp-mysql 
+```
+
+Identify what docker networks are currently running on host
+
+```docker
+docker network ls
+```
+
+The following can identify what network the current network the container is running on (type and details)
+
+```docker
+# docker inspect {container name or container id}
+docker inspect alpine-1
+
+# under the output, check the "Networks" field
+```
+
+To inspect the network itself  
+
+```docker
+# docker inspect {network id or name}
+docker inspect 909231e1
+```
+
+To create a user-defined network
+```docker
+docker network create \
+    --drive=bridge \
+    --subnet=182.18.0.0/16
+    --gateway=182.18.0.0
+    custom-isolated-network
+
+# "docker ls" will then show a network by the name of "custom-isolated-network"
 ```
 
