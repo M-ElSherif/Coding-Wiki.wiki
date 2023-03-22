@@ -254,8 +254,130 @@ docker run --entrypoint sleep2.0 ubuntu-sleeper 10
 
 [docker compose CLI Reference](https://docs.docker.com/engine/reference/commandline/compose/)  
 [docker compose](https://docs.docker.com/compose/)
+[docker compose 3 specification](https://docs.docker.com/compose/compose-file/compose-file-v3/)
+
+Simple dockker compose YAML file:
+
+```yaml
+version: "3"
+services:
+  redis:
+    image: redis
+  db:
+    image: postgres:9.4
+    environment:
+	  POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+  vote:
+    image: voting-app
+    ports:
+      - 5000:80
+
+  worker:
+    image: worker-app
+    
+  result:
+    image: result-app
+    ports:
+      - 5001:80
+```
+
+To create and start containers using the docker compose yaml file within the directory the command is executed in:
+
+```docker
+docker compose up
+```
+
+[CLI REFERENCE: docker compose up](https://docs.docker.com/engine/reference/commandline/compose_up/)  
 
 
+# **Docker Engine**
 
+[Docker Engine](https://docs.docker.com/engine/)  
+
+[Docker Engine API Reference](https://docs.docker.com/engine/api/)
+
+[Docker Engine Control Groups](https://docs.docker.com/engine/)
+
+# **Docker Storage**
+
+You can volume mount (mount storage on docker host volumes folder) or bind mount (mount storage to specified directory on docker host)
+
+```docker
+# If it's type "bind" you have to create directory on host first
+docker run \ --mount type=bind,source=/data/mysql,target=/var/lib/mysql mysql
+
+# If it's type "volume", docker storage driver create volume automatically
+docker run \ --mount type=volume,source=new-vol,target=/var/lib/mysql mysql
+
+```
+
+# **Docker Networking**
+
+[Docker Networking Overview](https://docs.docker.com/network/)
+
+There are 3 main types: *host*, *none* and *bridge*
+
+
+<img width="620" alt="image" src="https://user-images.githubusercontent.com/48065693/216209977-ddbbbd7a-043e-4128-bee7-17f29610b538.png">
+
+To run a container attached to a specific network type
+
+```docker
+# docker run --network={host OR bridge OR none} {image-name or id}
+docker run --network=none --name=alpine-1 alpine
+```
+
+You can use the `--network` parameter to attach to a created network
+
+```docker
+# Deploy a mysql database using the mysql:5.6 image and name it mysql-db. Attach it to the newly created network wp-mysql-network. Set the database password to use db_pass123. The environment variable to set is MYSQL_ROOT_PASSWORD.
+
+docker run -d --env MYSQL_ROOT_PASSWORD=db_pass123 --network=wp-mysql-network  --name=mysql-db mysql:5.6
+
+# Deploy a web application named webapp using the kodekloud/simple-webapp-mysql image. Expose the port to 38080 on the host. The application makes use of two environment variable:
+# 1: DB_Host with the value mysql-db.
+# 2: DB_Password with the value db_pass123.
+# Make sure to attach it to the newly created network called wp-mysql-network.
+
+docker run -d --name=webapp -p 38080:8080 --env DB_Host=mysql-db --env DB_Password=db_pass123 --network=wp-mysql-network kodekloud/simple-webapp-mysql 
+```
+
+Identify what docker networks are currently running on host
+
+```docker
+docker network ls
+```
+
+The following can identify what network the current network the container is running on (type and details)
+
+```docker
+# docker inspect {container name or container id}
+docker inspect alpine-1
+
+# under the output, check the "Networks" field
+```
+
+To inspect the network itself  
+
+```docker
+# docker inspect {network id or name}
+docker inspect 909231e1
+```
+
+To create a user-defined network
+```docker
+docker network create \
+    --drive=bridge \
+    --subnet=182.18.0.0/16
+    --gateway=182.18.0.0
+    custom-isolated-network
+
+# "docker ls" will then show a network by the name of "custom-isolated-network"
+```
+
+## **Docker Registry**
+
+<img width="439" alt="image" src="https://user-images.githubusercontent.com/48065693/216210483-478bbd48-6581-4d4f-8a69-694847625168.png">
 
 
