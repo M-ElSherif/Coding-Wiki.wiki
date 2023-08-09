@@ -1,7 +1,9 @@
 # **Docker References**
 
 [Docker Documentation](https://docs.docker.com/)
+
 [Docker CLI CheatSheet](https://docs.docker.com/get-started/docker_cheatsheet.pdf)
+
 [Dockerfiles Best Practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
 
 # **Docker Essential Commands**
