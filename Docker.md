@@ -1,7 +1,9 @@
 # **Docker References**
 
 [Docker Documentation](https://docs.docker.com/)
+
 [Docker CLI CheatSheet](https://docs.docker.com/get-started/docker_cheatsheet.pdf)
+
 [Dockerfiles Best Practices](https://docs.docker.com/develop/develop-images/dockerfile_best-practices/)
 
 # **Docker Essential Commands**
@@ -27,7 +29,7 @@ Pull an image from the docker library repository
 docker pull centos
 ```
 
-Note: Docker is used to run services and applications. Running an OS is will immediately shutdown since the OS image is just a base image which is used as a base OS for web applications, services, servers etc. that depend on the OS
+Note: Docker is used to run services and applications. Running an OS in Docker will immediately shutdown since the OS image is just a base image which is used as a base OS for web applications, services, servers etc. that depend on the OS
 
 You need to execute a service or application on the base image OS to keep it alive.
 
@@ -300,6 +302,45 @@ docker compose up
 [Docker Engine Control Groups](https://docs.docker.com/engine/)
 
 # **Docker Storage**
+
+When working with Docker, it's important to understand the difference between volume mounts and bind mounts.
+
+## **Volume Mounts:**
+
+- A volume is a managed directory created and maintained by Docker.
+- Volume mounts allow you to persist data and share it between containers or between the host and container.
+- Volumes can be managed by Docker and provide additional features like easier backups, restoration, and migration.
+When using volume mounts, Docker manages the location and lifecycle of the volume.
+- Volumes can be named or anonymous, and they are stored in a specific location on the host system (/var/lib/docker/volumes by default).
+
+## **Bind Mounts:**
+
+- A bind mount is a specific path in the host filesystem mounted into the container.
+With bind mounts, you explicitly specify the path on the host and the path in the container that should be connected.
+- Unlike volume mounts, bind mounts are not managed by Docker and depend on the host's filesystem.
+- Changes made in a bind mount will be immediately visible on both the host and the container, as they point to the same location.
+- Bind mounts can be useful for development workflows or when you need direct access to host files.
+
+Here's an example to illustrate the difference:
+
+Using a Volume Mount:
+
+```docker
+docker run -v myvolume:/app myimage
+```
+
+- Docker creates a volume named myvolume in the managed volume directory.
+- The container has a mount point at /app, which is connected to the myvolume volume.
+- Docker handles the creation, management, and cleanup of the volume.
+
+Using a Bind Mount:
+
+```docker
+docker run -v /path/on/host:/app myimage
+```
+
+- Docker mounts the /path/on/host directory on the host directly into the /app directory in the container.
+- Changes made in either the host or the container will be reflected in both locations.
 
 You can volume mount (mount storage on docker host volumes folder) or bind mount (mount storage to specified directory on docker host)
 
