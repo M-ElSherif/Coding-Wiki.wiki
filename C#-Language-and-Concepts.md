@@ -1951,6 +1951,13 @@ catch (Exception exception) {
 
 }
 ```
+# **Language Integrated Query (LINQ) (C#)**
+
+[Overview](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq/)
+
+## **Standard Query Operators Overview**
+
+[Overview](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/concepts/linq/standard-query-operators-overview)
 
 # **Data Structures**
 

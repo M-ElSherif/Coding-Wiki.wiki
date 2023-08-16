@@ -11,6 +11,3 @@
 - Pluralsight parallelism
 - Enum flag notes to wiki
 - Salting and hashing notes to wiki
-
-
-- Create a script to notify ms teams on builds. Refer to Athena build
