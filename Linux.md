@@ -1,4 +1,32 @@
-# **Linux**
+# **Resources**
+[https://github.com/M-ElSherif/linux-basics-course]
+
+# **Basic Linux Commands**
+
+## **pushd / popd**
+
+Use `pushd` to remember current directory before switching current directory. It will push directory to top of current directory stack. Use `popd` to pop most recent directory from the stack
+
+```shell
+pushd /etc
+
+popd
+```
+
+## **mv**
+
+To move file or directory
+
+```shell
+# mv {source} {destination}. Example using relative paths
+mv Europe/Morocco Africa
+```
+
+Rename directory
+
+```shell
+mv Asia/Indiaa Asia/India
+```
 
 ## **SSH into Linux Host**
 

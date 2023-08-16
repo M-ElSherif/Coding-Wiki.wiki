@@ -85,12 +85,17 @@ List images that are currently pulled
 docker images
 ```
 
-Remove images
+Remove specific image
 
 **NOTE:** images that have dependent containers cannot be removed without removing dependent containers first
 ```docker
 # docker rmi {image repo name OR image id}
 docker rmi busybox
+```
+
+Remove all dangling images (images not currently used)
+```docker
+docker image prune -a
 ```
 
 Inspect a container or image
@@ -134,7 +139,7 @@ To access the container's running service (say a web application), you have to m
 
 
 ```docker
-# docker run -p {external port}:{internal port} {image name OR id}
+# docker run -p {external host port}:{internal container port} {image name OR id}
 docker run -p 50:8080 jenkins/jenkins
 ``` 
 
@@ -380,4 +385,17 @@ docker network create \
 
 <img width="439" alt="image" src="https://user-images.githubusercontent.com/48065693/216210483-478bbd48-6581-4d4f-8a69-694847625168.png">
 
+Deploying a private registry:
 
+```docker
+# Run a registry server with name equals to my-registry using registry:2 image with host port set to 5000, and restart policy set to always.
+
+docker run -d -p 5000:5000 --restart=always --name my-registry registry:2
+```
+
+Create docker image with a tag url and push to private registry
+```docker
+# push two images for now .i.e. nginx:latest
+
+docker image tag nginx:latest localhost:5000/nginx:latest
+```
